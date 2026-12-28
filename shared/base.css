@@ -1,9 +1,26 @@
 /**
- * Shared base layer — Defying Gravity exercises
- * Minimal, readable defaults so each exercise starts from something decent.
+ * Shared base layer — Aero Dispatch · Est. 1958
+ * Sunlit rag poster paper texture, 1950s print typography, offset-litho craft,
+ * corner-shape geometry helpers, beveled 1958 navigation bar, and pure-CSS
+ * cross-document View Transitions.
  */
 
+/* Pure-CSS Cross-Document View Transitions (opt-in on all same-origin pages) */
+@view-transition {
+  navigation: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
+}
+
 @layer base {
+  :root {
+    interpolate-size: allow-keywords;
+  }
+
   *,
   *::before,
   *::after {
@@ -12,10 +29,17 @@
 
   body {
     margin: 0;
+    min-block-size: 100svh;
     font-family: var(--s-font-body);
     background-color: var(--s-color-surface);
+    background-image:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E"),
+      radial-gradient(circle, var(--s-color-halftone-warm) 1px, transparent 1px);
+    background-size:
+      180px 180px,
+      24px 24px;
     color: var(--s-color-text-primary);
-    line-height: 1.6;
+    line-height: 1.58;
     -webkit-font-smoothing: antialiased;
   }
 
@@ -23,20 +47,22 @@
   h2,
   h3 {
     font-family: var(--s-font-heading);
+    letter-spacing: -0.02em;
+    font-weight: 800;
     text-wrap: balance;
-    line-height: 1.15;
+    line-height: 1.08;
   }
 
   h1 {
-    font-size: clamp(2rem, 1.5rem + 2vw, 3rem);
+    font-size: clamp(2.125rem, 1.55rem + 2.3vw, 3.35rem);
   }
 
   h2 {
-    font-size: clamp(1.5rem, 1.25rem + 1.2vw, 2.25rem);
+    font-size: clamp(1.45rem, 1.15rem + 1vw, 2.05rem);
   }
 
   h3 {
-    font-size: clamp(1.25rem, 1.1rem + 0.8vw, 1.75rem);
+    font-size: clamp(1.15rem, 1rem + 0.6vw, 1.5rem);
   }
 
   p,
@@ -44,37 +70,374 @@
     text-wrap: pretty;
   }
 
+  img {
+    max-inline-size: 100%;
+    display: block;
+  }
+
   code {
     font-family: var(--s-font-code);
-    font-size: 0.9em;
+    font-size: 0.875em;
   }
 
   :focus-visible {
-    outline: 2px solid var(--s-color-brand-accent);
+    outline: 3px solid var(--s-color-brand-accent);
     outline-offset: 2px;
-    border-radius: var(--p-radius-sm);
+    border-radius: var(--s-radius-sm);
   }
 
-  .exercise-shell {
-    max-width: 42rem;
-    margin-inline: auto;
-    padding: var(--p-space-8) var(--p-space-4) var(--p-space-12);
+  /* 1958 Print Craft Helpers & Shared Morph Elements */
+  .script-kicker {
+    margin-block: 0 var(--s-space-compact);
+    font-family: var(--s-font-script);
+    font-size: clamp(1.375rem, 1.2rem + 0.6vw, 1.85rem);
+    font-weight: 400;
+    line-height: 1.2;
+    color: var(--s-color-brand-accent);
+    view-transition-name: page-kicker;
   }
 
-  .exercise-note {
-    padding: var(--p-space-3) var(--p-space-4);
-    border: 1px dashed var(--s-color-border-strong);
-    border-radius: var(--p-radius-md);
+  .page-kicker {
+    view-transition-name: page-kicker;
+  }
+
+  .page-hero-aside {
+    view-transition-name: page-hero-aside;
+    view-transition-class: stage-surface;
+  }
+
+  .hero-meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--s-space-tight);
+    margin-block-end: var(--s-space-compact);
+  }
+
+  .grommet-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s-space-compact);
+    inline-size: fit-content;
+    padding-block: var(--s-space-subtle);
+    padding-inline: var(--s-space-compact) var(--s-space-tight);
+    border: 2px solid var(--s-color-border-ink);
+    border-radius: var(--s-radius-bevel);
+    corner-shape: bevel;
+    background-color: var(--s-color-brand-highlight);
+    color: var(--s-color-text-on-brass);
+    font-family: var(--s-font-code);
+    font-size: 0.8125rem;
+    font-weight: 700;
+    view-transition-class: lab-badge;
+  }
+
+  .grommet-tag__hole {
+    inline-size: 0.625rem;
+    block-size: 0.625rem;
+    border: 2px solid var(--s-color-border-ink);
+    border-radius: var(--s-radius-full);
+    background-color: var(--s-color-surface-elevated);
+  }
+
+  .lab-stamp {
+    display: inline-flex;
+    align-items: center;
+    inline-size: fit-content;
+    padding-block: var(--s-space-subtle);
+    padding-inline: var(--s-space-compact);
+    border: 2px solid var(--s-color-brand-accent);
+    border-radius: var(--s-radius-sm);
+    font-family: var(--s-font-code);
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--s-color-brand-accent);
+    rotate: -2deg;
+    view-transition-class: lab-stamp;
+  }
+
+  .vt-lab-title {
+    inline-size: fit-content;
+    view-transition-class: lab-title;
+  }
+
+  .page-lead {
+    view-transition-name: page-lead;
+  }
+
+  .page-content {
+    view-transition-name: page-content;
+  }
+
+  .hub-stage {
+    view-transition-name: hub-stage;
+  }
+
+  .rubber-stamp {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s-space-compact);
+    padding-block: var(--s-space-subtle);
+    padding-inline: var(--s-space-tight);
+    border: 2px solid var(--s-color-brand-accent);
+    border-radius: var(--s-radius-sm);
+    font-family: var(--s-font-code);
+    font-size: 0.8125rem;
+    font-weight: 700;
+    color: var(--s-color-brand-accent);
+    rotate: -3deg;
+  }
+
+  .starburst {
+    color: var(--s-color-brand-highlight);
+    font-style: normal;
+  }
+
+  /* Navigation Bar — Rock-Steady Across Cross-Document Navigations */
+  .workshop-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s-space-tight);
+    padding-block: var(--s-space-tight);
+    padding-inline: var(--s-space-comfortable);
+    border-block-end: 2px solid var(--s-color-border-ink);
+    background-color: var(--s-color-surface-elevated);
+    view-transition-name: workshop-bar;
+  }
+
+  .workshop-bar__left {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--s-space-tight);
+  }
+
+  .workshop-bar__home {
+    font-family: var(--s-font-script);
+    font-size: 1.625rem;
+    font-weight: 400;
+    line-height: 1;
+    color: var(--s-color-brand-primary);
+    text-decoration: none;
+
+    &:hover {
+      color: var(--s-color-brand-accent);
+    }
+  }
+
+  .workshop-bar__stamp {
+    display: inline-flex;
+    align-items: center;
+    padding-block: var(--s-space-subtle);
+    padding-inline: var(--s-space-compact);
+    border: 2px solid var(--s-color-border-ink);
+    border-radius: var(--s-radius-sm);
+    corner-shape: bevel;
+    background-color: var(--s-color-brand-highlight);
+    color: var(--s-color-text-on-brass);
+    font-family: var(--s-font-code);
+    font-size: 0.75rem;
+    font-weight: 700;
+  }
+
+  .workshop-bar__lab {
+    font-family: var(--s-font-code);
+    font-size: 0.8125rem;
+    font-weight: 700;
     color: var(--s-color-text-secondary);
-    font-size: 0.875rem;
+  }
+
+  .workshop-bar__theme {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s-space-compact);
+    padding-block: var(--s-space-compact);
+    padding-inline: var(--s-space-normal);
+    border: 2px solid var(--s-color-border-ink);
+    border-radius: var(--s-radius-bevel);
+    corner-shape: bevel;
+    background-color: var(--s-color-surface);
+    color: var(--s-color-text-primary);
+    box-shadow: var(--s-shadow-sm);
+    font-family: var(--s-font-code);
+    font-size: 0.8125rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition:
+      background-color var(--s-motion-duration-fast) var(--s-motion-ease-standard),
+      color var(--s-motion-duration-fast) var(--s-motion-ease-standard);
+
+    &:hover {
+      background-color: var(--s-color-brand-primary);
+      color: var(--s-color-text-on-brand);
+    }
+  }
+
+  .app-shell {
+    max-inline-size: 52rem;
+    margin-inline: auto;
+    padding-block: var(--s-space-spacious) var(--s-space-section);
+    padding-inline: var(--s-space-normal);
+  }
+
+  /* 3-Beat Staged View Transition Choreography
+   * Beat 1 (0–135ms):   Stage exits fast so flying Focal Trio never drifts over clutter
+   * Beat 2 (0–460ms):   Micro-staggered Focal Trio (badge -> title -> stamp) at z-index 20
+   * Beat 3 (165–485ms): New stage & page lead settle gently right as title lands
+   */
+  @keyframes vt-stage-out {
+    from {
+      opacity: 1;
+      translate: 0 0;
+      scale: 1;
+    }
+    to {
+      opacity: 0;
+      translate: 0 8px;
+      scale: 0.985;
+    }
+  }
+
+  @keyframes vt-stage-in {
+    from {
+      opacity: 0;
+      translate: 0 18px;
+    }
+    to {
+      opacity: 1;
+      translate: 0 0;
+    }
+  }
+
+  @keyframes vt-lead-in {
+    from {
+      opacity: 0;
+      translate: 0 10px;
+    }
+    to {
+      opacity: 1;
+      translate: 0 0;
+    }
+  }
+
+  @keyframes vt-fade-out {
+    from {
+      opacity: 1;
+    }
+    to {
+      opacity: 0;
+    }
+  }
+
+  @keyframes vt-fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  /* Keep the sunlit 1958 rag paper canvas rock-steady (zero slide/flash) */
+  ::view-transition-old(root) {
+    animation: vt-fade-out var(--s-motion-duration-vt-root) var(--s-motion-ease-standard) both;
+  }
+
+  ::view-transition-new(root) {
+    animation: vt-fade-in var(--s-motion-duration-vt-root) var(--s-motion-ease-standard) both;
+  }
+
+  /* Rock-steady navigation bar above all motion layers */
+  ::view-transition-group(workshop-bar) {
+    z-index: 30;
+    animation-duration: var(--s-motion-duration-vt-root);
+    animation-timing-function: var(--s-motion-ease-standard);
+  }
+
+  /* Beat 1: Fast clean stage exit clears the paper canvas */
+  ::view-transition-old(hub-stage),
+  ::view-transition-old(page-content),
+  ::view-transition-old(page-kicker),
+  ::view-transition-old(page-lead),
+  ::view-transition-old(.stage-surface) {
+    animation: vt-stage-out var(--s-motion-duration-vt-exit) var(--s-motion-ease-exit) both;
+  }
+
+  /* Beat 2: Micro-staggered Focal Trio morph above the stage */
+  ::view-transition-group(.lab-badge) {
+    z-index: 20;
+    animation-duration: var(--s-motion-duration-vt-badge);
+    animation-timing-function: var(--s-motion-ease-vt);
+    animation-delay: 0ms;
+  }
+
+  ::view-transition-group(.lab-title) {
+    z-index: 20;
+    animation-duration: var(--s-motion-duration-vt-title);
+    animation-timing-function: var(--s-motion-ease-vt);
+    animation-delay: var(--s-motion-delay-vt-title);
+  }
+
+  ::view-transition-group(.lab-stamp) {
+    z-index: 20;
+    animation-duration: var(--s-motion-duration-vt-stamp);
+    animation-timing-function: var(--s-motion-ease-stamp);
+    animation-delay: var(--s-motion-delay-vt-stamp);
+  }
+
+  /* Sharp, ghost-free title scaling & crisp aspect-preserving badge/stamp snaps */
+  ::view-transition-old(.lab-title) {
+    block-size: 100%;
+    inline-size: auto;
+    object-fit: contain;
+    object-position: left center;
+    animation: vt-fade-out var(--s-motion-duration-vt-title-out) var(--s-motion-ease-entrance) both;
+  }
+
+  ::view-transition-new(.lab-title) {
+    block-size: 100%;
+    inline-size: auto;
+    object-fit: contain;
+    object-position: left center;
+    animation: vt-fade-in var(--s-motion-duration-vt-title-in) var(--s-motion-ease-entrance)
+      var(--s-motion-delay-vt-title-in) both;
+  }
+
+  ::view-transition-old(.lab-badge),
+  ::view-transition-new(.lab-badge),
+  ::view-transition-old(.lab-stamp),
+  ::view-transition-new(.lab-stamp) {
+    block-size: 100%;
+    inline-size: auto;
+    object-fit: contain;
+    object-position: left center;
+  }
+
+  /* Beat 3: Delayed tactile settle right as the Focal Trio lands */
+  ::view-transition-new(page-content),
+  ::view-transition-new(hub-stage),
+  ::view-transition-new(.stage-surface) {
+    animation: vt-stage-in var(--s-motion-duration-vt-enter) var(--s-motion-ease-vt)
+      var(--s-motion-delay-vt-enter) both;
+  }
+
+  ::view-transition-new(page-kicker),
+  ::view-transition-new(page-lead) {
+    animation: vt-lead-in var(--s-motion-duration-vt-enter) var(--s-motion-ease-vt)
+      var(--s-motion-delay-vt-lead) both;
   }
 
   @media (prefers-reduced-motion: reduce) {
-    *,
-    *::before,
-    *::after {
-      animation-duration: 0.01ms !important;
-      transition-duration: 0.01ms !important;
+    html {
+      scroll-behavior: auto;
+    }
+
+    ::view-transition-group(*),
+    ::view-transition-old(*),
+    ::view-transition-new(*) {
+      animation: none;
     }
   }
 }

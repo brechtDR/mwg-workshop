@@ -1,61 +1,198 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="color-scheme" content="light dark" />
-    <title>Exercise 02 — Custom select, accessibly</title>
+    <title>Aero Dispatch — Travel Agent Route Desk</title>
+    <link rel="icon" href="data:," />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700&family=JetBrains+Mono:wght@400;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Jost:ital,wght@0,400;0,500;0,700;0,800;1,400&family=Yellowtail&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="../shared/tokens.css" />
     <link rel="stylesheet" href="../shared/base.css" />
+    <link rel="expect" href="#page-hero" blocking="render" />
+    <script type="module" src="../shared/workshop-bar.js" blocking="render"></script>
     <style>
-      @layer molecules.select {
-        .density-field {
-          display: grid;
-          gap: var(--p-space-2);
-          max-width: 22rem;
+      @layer pages.route-desk {
+        .lab-02-badge { view-transition-name: lab-02-badge; }
+        .lab-02-stamp { view-transition-name: lab-02-stamp; }
+        .lab-02-title { view-transition-name: lab-02-title; }
+      }
+
+      @layer organisms.route-desk {
+        .desk-header {
+          margin-block-end: var(--s-space-comfortable);
         }
 
-        .density-field label {
+        .desk-header h1 {
+          margin-block: 0 var(--s-space-subtle);
+        }
+
+        .desk-header .page-lead {
+          margin: 0;
+          color: var(--s-color-text-secondary);
+        }
+
+        .luggage-tag {
+          position: relative;
+          display: grid;
+          grid-template-columns: 3.5rem minmax(0, 1fr);
+          gap: var(--s-space-comfortable);
+          align-items: center;
+          padding: var(--s-space-spacious);
+          border: 2px solid var(--s-color-border-ink);
+          border-radius: var(--s-radius-bevel);
+          corner-shape: bevel;
+          background-color: var(--s-color-surface-elevated);
+          box-shadow: var(--s-shadow-md);
+        }
+
+        .luggage-tag__grommet {
+          display: grid;
+          place-items: center;
+          inline-size: 2.75rem;
+          block-size: 2.75rem;
+          border: 4px solid var(--s-color-brand-highlight);
+          outline: 2px solid var(--s-color-border-ink);
+          border-radius: var(--s-radius-full);
+          background-color: var(--s-color-surface);
+        }
+
+        .luggage-tag__grommet-hole {
+          inline-size: 1rem;
+          block-size: 1rem;
+          border: 2px solid var(--s-color-border-ink);
+          border-radius: var(--s-radius-full);
+          background-color: var(--s-color-surface);
+        }
+
+        .luggage-tag__meta {
+          display: flex;
+          flex-wrap: wrap;
+          align-items: center;
+          justify-content: space-between;
+          gap: var(--s-space-normal);
+          margin-block-start: var(--s-space-comfortable);
+          padding-block-start: var(--s-space-normal);
+          border-block-start: 2px dashed var(--s-color-border-ink);
+          font-family: var(--s-font-code);
+          font-size: 0.8125rem;
           font-weight: 700;
+          color: var(--s-color-text-secondary);
+        }
+
+        .luggage-tag__script {
+          font-family: var(--s-font-script);
+          font-size: 1.375rem;
+          font-weight: 400;
+          color: var(--s-color-brand-primary);
+        }
+
+        @media (max-width: 36rem) {
+          .luggage-tag {
+            grid-template-columns: 1fr;
+          }
+        }
+      }
+
+      @layer molecules.select {
+        .route-field {
+          display: grid;
+          gap: var(--s-space-compact);
+          max-inline-size: 32rem;
+        }
+
+        .route-field__label {
+          font-family: var(--s-font-code);
+          font-weight: 700;
+          font-size: 0.875rem;
+        }
+
+        .route-field__hint {
+          margin: 0;
+          color: var(--s-color-text-secondary);
+          font-size: 0.875rem;
+        }
+
+        .route-thumb {
+          inline-size: 2.75rem;
+          block-size: 3.25rem;
+          object-fit: cover;
+          border: 2px solid var(--s-color-border-ink);
+          border-radius: var(--s-radius-squircle);
+          corner-shape: squircle;
+          flex-shrink: 0;
         }
       }
     </style>
   </head>
-  <body>
-    <main class="exercise-shell">
-      <p class="exercise-note">
-        Exercise 02 — this select works. It submits, it announces itself, it keyboards. It is also completely unstyled.
-        Make it yours without breaking any of that.
-      </p>
+  <body data-screen="02 · Route Desk">
+    <main class="app-shell">
+      <header id="page-hero" class="desk-header">
+        <div class="hero-meta-row">
+          <span class="grommet-tag lab-02-badge"><span class="grommet-tag__hole" aria-hidden="true"></span>02</span>
+          <span class="lab-stamp lab-02-stamp">Route Desk</span>
+        </div>
+        <h1 class="vt-lab-title lab-02-title">Destination &amp; Cabin Picker</h1>
+        <p class="script-kicker">1958 Travel Agent Route Desk</p>
+        <p class="page-lead">
+          Select your next international route — Paris, New York, Tokyo, or Rome — with framed poster thumbnails and
+          cabin perks.
+        </p>
+      </header>
 
-      <h1>Pick a density</h1>
-      <p>
-        Three options, each with a small badge. In a supporting browser the trigger should show the chosen option, badge
-        included.
-      </p>
+      <div class="page-content">
+        <section class="luggage-tag" aria-labelledby="route-label">
+        <div class="luggage-tag__grommet" aria-hidden="true">
+          <span class="luggage-tag__grommet-hole"></span>
+        </div>
 
-      <div class="density-field">
-        <label for="density">Interface density</label>
-        <select id="density" name="density">
-          <option value="compact">
-            <span class="option-badge" aria-hidden="true">S</span>
-            Compact — dense tables, tight cards
-          </option>
-          <option value="normal" selected>
-            <span class="option-badge" aria-hidden="true">M</span>
-            Normal — the default reading rhythm
-          </option>
-          <option value="spacious">
-            <span class="option-badge" aria-hidden="true">L</span>
-            Spacious — airy, editorial spacing
-          </option>
-        </select>
+        <div class="luggage-tag__content">
+          <form class="route-field">
+            <label id="route-label" class="route-field__label" for="route-select">International Clipper Route</label>
+            <select id="route-select" name="route">
+              <option value="paris" selected>
+                <img class="route-thumb" src="../shared/art/dest-paris.png" alt="" aria-hidden="true" />
+                <span class="option-copy">
+                  <strong class="option-title">Paris · Orly (1h 10m)</strong>
+                  <span class="option-desc">Champagne Clipper · Window Seat</span>
+                </span>
+              </option>
+              <option value="newyork">
+                <img class="route-thumb" src="../shared/art/dest-newyork.png" alt="" aria-hidden="true" />
+                <span class="option-copy">
+                  <strong class="option-title">New York · Idlewild (7h 45m)</strong>
+                  <span class="option-desc">Stratocruiser Lounge · Espresso Bar</span>
+                </span>
+              </option>
+              <option value="tokyo">
+                <img class="route-thumb" src="../shared/art/dest-tokyo.png" alt="" aria-hidden="true" />
+                <span class="option-copy">
+                  <strong class="option-title">Tokyo · Haneda (13h 20m)</strong>
+                  <span class="option-desc">Sleeper Berth · Transpolar</span>
+                </span>
+              </option>
+              <option value="rome">
+                <img class="route-thumb" src="../shared/art/dest-rome.png" alt="" aria-hidden="true" />
+                <span class="option-copy">
+                  <strong class="option-title">Rome · Ciampino (2h 15m)</strong>
+                  <span class="option-desc">Mediterranean Express · Terrace Menu</span>
+                </span>
+              </option>
+            </select>
+            <p class="route-field__hint">Daily departures from Brussels National · Flexible ticketing included.</p>
+          </form>
+
+          <div class="luggage-tag__meta">
+            <span class="luggage-tag__script">First Class Air Mail</span>
+            <span>Next Jet: AD-58 · 09:40</span>
+          </div>
+        </div>
+        </section>
       </div>
     </main>
   </body>

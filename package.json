@@ -1,8 +1,11 @@
 {
   "name": "mwg-workshop",
   "private": true,
-  "version": "1.0.0",
+  "version": "2.0.0",
+  "type": "module",
   "scripts": {
-    "start": "npx serve . -p 8081"
+    "start": "node server.mjs",
+    "enable-mwg": "node scripts/enable-mwg.mjs",
+    "disable-mwg": "node scripts/enable-mwg.mjs --off"
   }
 }

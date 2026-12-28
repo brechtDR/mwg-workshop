@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Aero Dispatch — Boarding Pass AD-58</title>
+    <link rel="icon" href="data:," />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Jost:ital,wght@0,400;0,500;0,700;0,800;1,400&family=Yellowtail&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../shared/tokens.css" />
+    <link rel="stylesheet" href="../shared/base.css" />
+    <link rel="expect" href="#page-hero" blocking="render" />
+    <script type="module" src="../shared/workshop-bar.js" blocking="render"></script>
+    <style>
+      @layer pages.boarding-pass {
+        .lab-01-badge { view-transition-name: lab-01-badge; }
+        .lab-01-stamp { view-transition-name: lab-01-stamp; }
+        .lab-01-title { view-transition-name: lab-01-title; }
+      }
+
+      @layer organisms.boarding-pass {
+        .pass-header {
+          margin-block-end: var(--s-space-comfortable);
+        }
+
+        .pass-header h1 {
+          margin-block: 0 var(--s-space-subtle);
+        }
+
+        .pass-header .page-lead {
+          margin: 0;
+          color: var(--s-color-text-secondary);
+        }
+
+        .boarding-pass {
+          position: relative;
+          overflow: hidden;
+          display: grid;
+          grid-template-columns: 0.875rem minmax(0, 1fr);
+          border: 2px solid var(--s-color-border-ink);
+          border-radius: var(--s-radius-scoop);
+          corner-shape: scoop;
+          background-color: var(--s-color-surface-elevated);
+          box-shadow: var(--s-shadow-md);
+        }
+
+        .boarding-pass__airmail {
+          background-image: repeating-linear-gradient(
+            -45deg,
+            var(--s-color-brand-accent) 0 8px,
+            var(--s-color-surface-elevated) 8px 14px,
+            var(--s-color-brand-primary) 14px 22px,
+            var(--s-color-surface-elevated) 22px 28px
+          );
+          border-inline-end: 2px solid var(--s-color-border-ink);
+        }
+
+        .boarding-pass__inner {
+          display: flex;
+          flex-direction: column;
+        }
+
+        .boarding-pass__top {
+          display: flex;
+          flex-wrap: wrap;
+          align-items: center;
+          justify-content: space-between;
+          gap: var(--s-space-normal);
+          padding: var(--s-space-comfortable);
+          border-block-end: 2px dashed var(--s-color-border-ink);
+        }
+
+        .boarding-pass__flight {
+          display: flex;
+          flex-direction: column;
+          gap: var(--s-space-subtle);
+        }
+
+        .boarding-pass__code {
+          font-family: var(--s-font-code);
+          font-size: 0.875rem;
+          font-weight: 700;
+          color: var(--s-color-brand-primary);
+        }
+
+        .boarding-pass__route {
+          margin: 0;
+          font-size: clamp(1.375rem, 1.15rem + 0.9vw, 1.875rem);
+        }
+
+        .boarding-pass__body {
+          padding: var(--s-space-comfortable);
+        }
+
+        .boarding-pass__grid {
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(min(9rem, 100%), 1fr));
+          gap: var(--s-space-normal);
+          margin: 0;
+        }
+
+        .boarding-pass__field {
+          padding: var(--s-space-tight);
+          border: 2px solid var(--s-color-border-subtle);
+          border-radius: var(--s-radius-sm);
+          background-color: var(--s-color-surface);
+        }
+
+        .boarding-pass__field dt {
+          font-family: var(--s-font-code);
+          font-size: 0.75rem;
+          color: var(--s-color-text-secondary);
+        }
+
+        .boarding-pass__field dd {
+          margin-inline: 0;
+          margin-block: var(--s-space-subtle) 0;
+          font-family: var(--s-font-code);
+          font-size: 1.0625rem;
+          font-weight: 700;
+        }
+
+        .boarding-pass__stub {
+          display: flex;
+          flex-wrap: wrap;
+          align-items: center;
+          justify-content: space-between;
+          gap: var(--s-space-tight);
+          padding-block: var(--s-space-tight);
+          padding-inline: var(--s-space-comfortable);
+          border-block-start: 2px dashed var(--s-color-border-ink);
+          background-color: var(--s-color-surface-container);
+          font-family: var(--s-font-code);
+          font-size: 0.8125rem;
+          font-weight: 700;
+          color: var(--s-color-text-secondary);
+        }
+      }
+
+      @layer molecules.gate-badge {
+        .gate-badge {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          gap: var(--s-space-compact);
+          padding-block: var(--s-space-tight);
+          padding-inline: var(--s-space-normal);
+          border: 2px solid var(--s-color-brand-accent);
+          border-radius: var(--s-radius-sm);
+          background-color: var(--c-gate-badge-bg, var(--s-color-surface-elevated));
+          color: var(--s-color-brand-accent);
+          box-shadow: var(--s-shadow-sm);
+          font-family: var(--s-font-code);
+          font-size: 0.875rem;
+          font-weight: 700;
+          line-height: 1;
+          text-box: trim-both cap alphabetic;
+          rotate: -2deg;
+          cursor: pointer;
+          transition:
+            background-color var(--s-motion-duration-fast) var(--s-motion-ease-standard),
+            color var(--s-motion-duration-fast) var(--s-motion-ease-standard),
+            box-shadow var(--s-motion-duration-fast) var(--s-motion-ease-standard),
+            translate var(--s-motion-duration-fast) var(--s-motion-ease-standard);
+
+          &:hover {
+            background-color: var(--s-color-brand-accent);
+            color: var(--s-color-text-on-brand);
+          }
+
+          &:active {
+            translate: 3px 3px;
+            box-shadow: var(--s-shadow-pressed);
+          }
+        }
+
+        .gate-badge__dot {
+          inline-size: 0.5rem;
+          block-size: 0.5rem;
+          border-radius: var(--s-radius-full);
+          background-color: currentColor;
+        }
+      }
+
+      @layer molecules.gate-details {
+        .gate-details {
+          max-inline-size: 32ch;
+          padding-block: var(--s-space-normal);
+          padding-inline: var(--s-space-normal);
+          border: 2px solid var(--s-color-border-ink);
+          border-radius: var(--s-radius-bevel);
+          corner-shape: bevel;
+          background-color: var(--c-gate-details-bg, var(--s-color-surface-elevated));
+          color: var(--s-color-text-primary);
+          box-shadow: var(--s-shadow-md);
+          font-size: 0.875rem;
+        }
+
+        .gate-details__title {
+          margin-block: 0 var(--s-space-subtle);
+          font-family: var(--s-font-code);
+          font-size: 0.875rem;
+          font-weight: 700;
+          color: var(--s-color-brand-primary);
+        }
+
+        .gate-details p {
+          margin: 0;
+          color: var(--s-color-text-secondary);
+        }
+
+        .gate-details__meta {
+          margin-block-start: var(--s-space-compact);
+          font-family: var(--s-font-code);
+          font-size: 0.75rem;
+          font-weight: 700;
+          color: var(--s-color-brand-accent);
+        }
+      }
+    </style>
+  </head>
+  <body data-screen="01 · Boarding Pass">
+    <main class="app-shell">
+      <header id="page-hero" class="pass-header">
+        <div class="hero-meta-row">
+          <span class="grommet-tag lab-01-badge"><span class="grommet-tag__hole" aria-hidden="true"></span>01</span>
+          <span class="lab-stamp lab-01-stamp">Flight AD-58</span>
+        </div>
+        <h1 class="vt-lab-title lab-01-title">Brussels → New York</h1>
+        <p class="script-kicker">Clipper Transatlantic Service</p>
+        <p class="page-lead">
+          Scalloped paper boarding stub to Idlewild with live Gate B4 boarding status and Clipper Lounge details.
+        </p>
+      </header>
+
+      <div class="page-content">
+        <article class="boarding-pass" aria-labelledby="route-heading">
+        <div class="boarding-pass__airmail" aria-hidden="true"></div>
+
+        <div class="boarding-pass__inner">
+          <header class="boarding-pass__top">
+            <div class="boarding-pass__flight">
+              <span class="boarding-pass__code">Par Avion · Flight AD-58 · Jet Clipper</span>
+              <h2 id="route-heading" class="boarding-pass__route">Brussels → New York (Idlewild)</h2>
+            </div>
+
+            <button type="button" class="gate-badge">
+              <span class="gate-badge__dot" aria-hidden="true"></span>
+              Gate B4 · Boarding
+            </button>
+          </header>
+
+          <div class="boarding-pass__body">
+            <dl class="boarding-pass__grid">
+              <div class="boarding-pass__field">
+                <dt>Passenger</dt>
+                <dd>A. Vance</dd>
+              </div>
+              <div class="boarding-pass__field">
+                <dt>Seat</dt>
+                <dd>12A · Window</dd>
+              </div>
+              <div class="boarding-pass__field">
+                <dt>Boarding</dt>
+                <dd>09:40</dd>
+              </div>
+              <div class="boarding-pass__field">
+                <dt>Aircraft</dt>
+                <dd>707 Jet Clipper</dd>
+              </div>
+            </dl>
+
+            <div id="gate-details" class="gate-details">
+              <p class="gate-details__title">Concourse B · Gate B4</p>
+              <p>Boarding starts 30 minutes before departure; complimentary espresso in the Clipper Lounge.</p>
+              <p class="gate-details__meta">Runway 25R · Clear skies over Shannon</p>
+            </div>
+          </div>
+
+          <footer class="boarding-pass__stub">
+            <span>Tear Stub · #AD-1958-BRU</span>
+            <span>Baggage Checked · Idlewild</span>
+          </footer>
+        </div>
+        </article>
+      </div>
+    </main>
+  </body>
+</html>

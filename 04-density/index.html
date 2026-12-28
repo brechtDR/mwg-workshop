@@ -1,136 +1,322 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="color-scheme" content="light dark" />
-    <title>Exercise 04 — Density-aware card</title>
+    <title>Aero Dispatch — Solari Mechanical Departure Board</title>
+    <link rel="icon" href="data:," />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700&family=JetBrains+Mono:wght@400;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Jost:ital,wght@0,400;0,500;0,700;0,800;1,400&family=Yellowtail&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="../shared/tokens.css" />
     <link rel="stylesheet" href="../shared/base.css" />
+    <link rel="expect" href="#page-hero" blocking="render" />
+    <script type="module" src="../shared/workshop-bar.js" blocking="render"></script>
     <style>
-      @layer molecules.density {
+      @layer pages.terminal-board {
+        .app-shell {
+          max-inline-size: 66rem;
+        }
+
+        .lab-04-badge { view-transition-name: lab-04-badge; }
+        .lab-04-stamp { view-transition-name: lab-04-stamp; }
+        .lab-04-title { view-transition-name: lab-04-title; }
+      }
+
+      @layer organisms.terminal-board {
+        .board-header {
+          display: flex;
+          flex-wrap: wrap;
+          align-items: flex-end;
+          justify-content: space-between;
+          gap: var(--s-space-normal);
+          margin-block-end: var(--s-space-spacious);
+        }
+
+        .board-header h1 {
+          margin-block: 0 var(--s-space-subtle);
+        }
+
+        .board-header .page-lead {
+          margin: 0;
+          max-inline-size: 46ch;
+          color: var(--s-color-text-secondary);
+        }
+
         .density-toggle {
           display: inline-flex;
-          gap: var(--p-space-2);
-          margin-bottom: var(--p-space-4);
-        }
-
-        .density-toggle button {
-          padding: var(--p-space-2) var(--p-space-4);
-          border: 1px solid var(--s-color-border-subtle);
-          border-radius: var(--p-radius-md);
-          background: var(--c-button-bg, var(--s-color-surface-elevated));
-          color: var(--s-color-text-primary);
-          font: inherit;
-          font-size: 0.875rem;
-          cursor: pointer;
-        }
-
-        .density-toggle button[aria-pressed="true"] {
-          background: var(--s-color-brand-primary);
-          color: var(--p-color-neutral-0);
-          border-color: transparent;
-        }
-
-        /* TODO 4: this toggle is a lie if the browser can't honour it.
-           Hide it by default and reveal it only where @container style()
-           queries work (a marker custom property on :root is the trick).
-           Keep the hide and the reveal adjacent in this one layer — split
-           them across layers and the later layer wins regardless of
-           support. */
-
-        .bio-card {
-          display: flex;
-          gap: var(--p-space-4);
-          align-items: flex-start;
-          /* TODO 1: give the card a private --card-padding local that reads
-             the component token, falling back to the semantic normal space. */
-          padding: var(--p-space-4);
-          background: var(--c-card-bg, var(--s-color-surface-elevated));
-          border: 1px solid var(--s-color-border-subtle);
-          border-radius: var(--p-radius-lg);
+          gap: var(--s-space-compact);
+          padding: var(--s-space-compact);
+          border: 2px solid var(--s-color-border-ink);
+          border-radius: var(--s-radius-bevel);
+          corner-shape: bevel;
+          background-color: var(--s-color-surface-elevated);
           box-shadow: var(--s-shadow-sm);
         }
 
-        .bio-card__avatar {
-          width: 56px;
-          height: 56px;
-          border-radius: var(--p-radius-full);
-          background: var(--s-color-brand-primary);
-          color: var(--p-color-neutral-0);
+        .density-toggle button {
+          padding-block: var(--s-space-compact);
+          padding-inline: var(--s-space-normal);
+          border: 2px solid transparent;
+          border-radius: var(--s-radius-bevel);
+          corner-shape: bevel;
+          background-color: transparent;
+          color: var(--s-color-text-secondary);
+          font-family: var(--s-font-code);
+          font-size: 0.875rem;
+          font-weight: 700;
+          cursor: pointer;
+          transition:
+            background-color var(--s-motion-duration-fast) var(--s-motion-ease-standard),
+            color var(--s-motion-duration-fast) var(--s-motion-ease-standard);
+
+          &:hover {
+            color: var(--s-color-text-primary);
+            border-color: var(--s-color-border-ink);
+          }
+
+          &[aria-pressed="true"] {
+            border-color: var(--s-color-border-ink);
+            background-color: var(--s-color-brand-highlight);
+            color: var(--s-color-text-on-brass);
+          }
+        }
+
+        .board-layout {
+          display: grid;
+          grid-template-columns: minmax(0, 2fr) minmax(17rem, 1fr);
+          gap: var(--s-space-comfortable);
+          align-items: start;
+        }
+
+        @media (max-width: 48rem) {
+          .board-layout {
+            grid-template-columns: 1fr;
+          }
+        }
+
+        .board-column {
+          display: grid;
+          gap: var(--s-space-normal);
+        }
+
+        .board-column__title {
+          margin: 0;
+          font-family: var(--s-font-script);
+          font-size: 1.5rem;
+          font-weight: 400;
+          color: var(--s-color-brand-primary);
+        }
+      }
+
+      @layer molecules.dispatch-card {
+        .dispatch-card {
+          position: relative;
+          display: grid;
+          gap: var(--s-space-normal);
+          padding: var(--c-card-padding, var(--s-space-comfortable));
+          border: 2px solid var(--s-color-border-ink);
+          border-radius: var(--s-radius-bevel);
+          corner-shape: bevel;
+          background-color: var(--c-card-bg, var(--s-color-solari-board));
+          color: var(--s-color-solari-ink);
+          box-shadow: var(--s-shadow-md);
+        }
+
+        .dispatch-card__poster {
+          margin: 0;
+          aspect-ratio: 4 / 3;
+          overflow: hidden;
+          border: 2px solid var(--s-color-solari-seam);
+          border-radius: var(--s-radius-squircle);
+          corner-shape: squircle;
+          background-color: var(--s-color-solari-tile);
+        }
+
+        .dispatch-card__poster img {
+          inline-size: 100%;
+          block-size: 100%;
+          object-fit: cover;
+        }
+
+        .dispatch-card__row {
+          display: flex;
+          gap: var(--s-space-normal);
+          align-items: flex-start;
+        }
+
+        .dispatch-card__flap {
+          position: relative;
           display: grid;
           place-items: center;
-          font-family: var(--s-font-heading);
-          font-weight: 700;
           flex-shrink: 0;
+          inline-size: 4.5rem;
+          block-size: 3.75rem;
+          border: 2px solid var(--s-color-solari-seam);
+          border-radius: var(--s-radius-bevel);
+          corner-shape: bevel;
+          background-color: var(--s-color-solari-tile);
+          color: var(--s-color-solari-brass);
+          font-family: var(--s-font-code);
+          font-size: 1.0625rem;
+          font-weight: 700;
+          overflow: hidden;
+
+          &::after {
+            content: "";
+            position: absolute;
+            inset-inline: 0;
+            inset-block-start: 50%;
+            block-size: 2px;
+            background-color: var(--s-color-solari-seam);
+          }
         }
 
-        .bio-card h2 {
-          margin: 0 0 var(--p-space-1);
-          font-size: 1.125rem;
+        .dispatch-card__status {
+          display: inline-block;
+          margin-block-end: var(--s-space-subtle);
+          padding-block: var(--s-space-subtle);
+          padding-inline: var(--s-space-compact);
+          border: 1px solid var(--s-color-solari-brass);
+          border-radius: var(--s-radius-sm);
+          font-family: var(--s-font-code);
+          font-size: 0.75rem;
+          font-weight: 700;
+          color: var(--s-color-solari-brass);
         }
 
-        .bio-card p {
+        .dispatch-card h2 {
+          margin-block: 0 var(--s-space-compact);
+          font-size: 1.25rem;
+          color: var(--s-color-solari-ink);
+        }
+
+        .dispatch-card__summary {
           margin: 0;
-          color: var(--s-color-text-secondary);
+          color: var(--s-color-solari-muted);
           font-size: 0.9375rem;
         }
 
-        /*
-         * TODO 2: when an ancestor sets --density: compact, switch the card
-         * to the compact spacing token. When --density: spacious, the
-         * spacious one. Switch TOKENS, not raw values.
-         *
-         * TODO 3: remember — no container-type is required for style
-         * queries, and a container cannot be styled by its own query.
-         * Only descendants react.
-         */
+        .dispatch-card__perk {
+          margin-block: var(--s-space-tight) 0;
+          padding-block: var(--s-space-compact);
+          padding-inline: var(--s-space-tight);
+          border-block-start: 1px dashed var(--s-color-solari-seam);
+          font-family: var(--s-font-code);
+          font-size: 0.8125rem;
+          font-weight: 700;
+          color: var(--s-color-solari-brass);
+        }
       }
     </style>
   </head>
-  <body>
-    <main class="exercise-shell">
-      <p class="exercise-note">
-        Exercise 04 — the buttons set <code>--density</code> on the card's
-        container. Right now the card ignores it. Teach the card to listen,
-        by switching tokens instead of values.
-      </p>
-
-      <div class="density-toggle" role="group" aria-label="Density">
-        <button type="button" data-density="compact">Compact</button>
-        <button type="button" data-density="normal" aria-pressed="true">Normal</button>
-        <button type="button" data-density="spacious">Spacious</button>
-      </div>
-
-      <div class="bio-region">
-        <article class="bio-card">
-          <span class="bio-card__avatar" aria-hidden="true">BD</span>
-          <div>
-            <h2>Brecht De Ruyte</h2>
-            <p>
-              Front-end developer, CSS enthusiast, and person who keeps telling
-              agents that the platform already does that.
-            </p>
+  <body data-screen="04 · Solari Board">
+    <main class="app-shell">
+      <header id="page-hero" class="board-header">
+        <div>
+          <div class="hero-meta-row">
+            <span class="grommet-tag lab-04-badge"><span class="grommet-tag__hole" aria-hidden="true"></span>04</span>
+            <span class="lab-stamp lab-04-stamp">Solari Board</span>
           </div>
-        </article>
+          <h1 class="vt-lab-title lab-04-title">Terminal Dispatch Board</h1>
+          <p class="script-kicker">Brussels National · Concourse B</p>
+          <p class="page-lead">
+            Mechanical split-flap departures across the Main Concourse and Gate Podium with Compact, Standard, and
+            Lounge views.
+          </p>
+        </div>
+
+        <div class="density-toggle page-hero-aside" role="group" aria-label="Board display density">
+          <button type="button" data-density="compact">Compact</button>
+          <button type="button" data-density="normal" aria-pressed="true">Standard</button>
+          <button type="button" data-density="spacious">Lounge</button>
+        </div>
+      </header>
+
+      <div class="terminal-region page-content">
+        <div class="board-layout">
+          <section class="board-column" aria-labelledby="concourse-heading">
+            <h2 id="concourse-heading" class="board-column__title">Main Concourse Departures</h2>
+
+            <article class="dispatch-card">
+              <figure class="dispatch-card__poster">
+                <img
+                  src="../shared/art/dest-newyork.png"
+                  alt="1958 Aero Dispatch vintage travel poster for New York Idlewild"
+                />
+              </figure>
+              <div class="dispatch-card__row">
+                <span class="dispatch-card__flap" aria-hidden="true">AD-58</span>
+                <div class="dispatch-card__body">
+                  <span class="dispatch-card__status">Boarding · Gate B4</span>
+                  <h2>New York · Idlewild</h2>
+                  <p class="dispatch-card__summary">
+                    Transatlantic Clipper cleared for 09:40 takeoff on Runway 25R with luggage trunks confirmed aboard.
+                  </p>
+                  <p class="dispatch-card__perk">✦ Clipper First · Mezzanine Espresso &amp; Belgian Pralines</p>
+                </div>
+              </div>
+            </article>
+
+            <article class="dispatch-card">
+              <figure class="dispatch-card__poster">
+                <img
+                  src="../shared/art/dest-tokyo.png"
+                  alt="1958 Aero Dispatch vintage travel poster for Tokyo Haneda"
+                />
+              </figure>
+              <div class="dispatch-card__row">
+                <span class="dispatch-card__flap" aria-hidden="true">AD-19</span>
+                <div class="dispatch-card__body">
+                  <span class="dispatch-card__status">Final Call · Gate A2</span>
+                  <h2>Tokyo · Haneda</h2>
+                  <p class="dispatch-card__summary">
+                    Transpolar Sleeper Berth boarding now for the northern route with clear skies over Anchorage.
+                  </p>
+                  <p class="dispatch-card__perk">✦ Sleeper Berth · Polar Route Dinner</p>
+                </div>
+              </div>
+            </article>
+          </section>
+
+          <aside class="board-column" aria-labelledby="podium-heading">
+            <h2 id="podium-heading" class="board-column__title">Gate Podium</h2>
+
+            <article class="dispatch-card">
+              <figure class="dispatch-card__poster">
+                <img
+                  src="../shared/art/dest-rome.png"
+                  alt="1958 Aero Dispatch vintage travel poster for Rome Ciampino"
+                />
+              </figure>
+              <div class="dispatch-card__row">
+                <span class="dispatch-card__flap" aria-hidden="true">AD-42</span>
+                <div class="dispatch-card__body">
+                  <span class="dispatch-card__status">On Time · Gate C1</span>
+                  <h2>Rome · Ciampino</h2>
+                  <p class="dispatch-card__summary">
+                    Mediterranean Express preparing for 11:15 departure; sunshine and 24°C waiting on arrival.
+                  </p>
+                  <p class="dispatch-card__perk">✦ Terrace Menu · Fresh Espresso Bar</p>
+                </div>
+              </div>
+            </article>
+          </aside>
+        </div>
       </div>
     </main>
 
     <script>
-      // The only JavaScript in this exercise: set the mode property.
-      // All visual reaction must come from CSS.
-      const region = document.querySelector('.bio-region');
-      const buttons = document.querySelectorAll('.density-toggle button');
+      const region = document.querySelector(".terminal-region");
+      const buttons = document.querySelectorAll(".density-toggle button");
       buttons.forEach((button) => {
-        button.addEventListener('click', () => {
-          region.style.setProperty('--density', button.dataset.density);
-          buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === button)));
+        button.addEventListener("click", () => {
+          region.style.setProperty("--density", button.dataset.density);
+          buttons.forEach((b) => b.setAttribute("aria-pressed", String(b === button)));
         });
       });
     </script>

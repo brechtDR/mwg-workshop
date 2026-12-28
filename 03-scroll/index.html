@@ -1,84 +1,429 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="color-scheme" content="light dark" />
-    <title>Exercise 03 — Scroll-driven progress & reveals</title>
+    <title>Aero Dispatch — Transatlantic Flight Log</title>
+    <link rel="icon" href="data:," />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700&family=JetBrains+Mono:wght@400;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Jost:ital,wght@0,400;0,500;0,700;0,800;1,400&family=Yellowtail&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="../shared/tokens.css" />
     <link rel="stylesheet" href="../shared/base.css" />
+    <link rel="expect" href="#page-hero" blocking="render" />
+    <script type="module" src="../shared/workshop-bar.js" blocking="render"></script>
     <style>
-      @layer molecules.scroll {
-        .progress-bar {
+      @layer pages.flight-log {
+        .lab-03-badge { view-transition-name: lab-03-badge; }
+        .lab-03-stamp { view-transition-name: lab-03-stamp; }
+        .lab-03-title { view-transition-name: lab-03-title; }
+      }
+
+      @layer organisms.flight-log {
+        .flight-progress {
           position: fixed;
-          top: 0;
-          left: 0;
-          right: 0;
-          height: 4px;
-          background: var(--c-progress-color, var(--s-color-brand-primary));
-          transform-origin: left;
+          inset-block-start: 0;
+          inset-inline: 0;
+          block-size: 5px;
+          background-color: var(--c-progress-color, var(--s-color-brand-accent));
+          transform-origin: left center;
+          z-index: 20;
         }
 
-        .reveal-card {
-          padding: var(--p-space-6);
-          background: var(--c-card-bg, var(--s-color-surface-elevated));
-          border: 1px solid var(--s-color-border-subtle);
-          border-radius: var(--p-radius-lg);
+        .log-hero {
+          padding-block: var(--s-space-comfortable) var(--s-space-spacious);
+          margin-block-end: var(--s-space-spacious);
+        }
+
+        .log-hero h1 {
+          margin-block: 0 var(--s-space-subtle);
+        }
+
+        .log-hero__lead {
+          margin: 0;
+          max-inline-size: 56ch;
+          font-size: 1.1875rem;
+          color: var(--s-color-text-secondary);
+        }
+
+        .cabin-porthole {
+          margin-block: var(--s-space-spacious) 0;
+          margin-inline: 0;
+          padding: var(--s-space-spacious);
+          border: 3px solid var(--s-color-border-ink);
+          border-radius: var(--s-radius-squircle);
+          corner-shape: squircle;
+          background-image:
+            radial-gradient(circle, var(--s-color-halftone) 1.5px, transparent 1.5px),
+            linear-gradient(180deg, var(--s-color-sky-top), var(--s-color-sky-bottom));
+          background-size:
+            14px 14px,
+            100% 100%;
+          box-shadow: var(--s-shadow-lg);
+        }
+
+        .cabin-porthole img {
+          inline-size: 100%;
+          max-inline-size: 38rem;
+          margin-inline: auto;
+        }
+
+        .cabin-porthole figcaption {
+          margin-block-start: var(--s-space-normal);
+          text-align: center;
+          font-family: var(--s-font-code);
+          font-size: 0.8125rem;
+          font-weight: 700;
+          color: var(--s-color-poster-banner-fg);
+        }
+
+        .telemetry-grid {
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(min(11rem, 100%), 1fr));
+          gap: var(--s-space-normal);
+          margin-block: var(--s-space-spacious);
+        }
+
+        .telemetry-tile {
+          padding: var(--s-space-comfortable);
+          border: 2px solid var(--s-color-border-ink);
+          border-radius: var(--s-radius-bevel);
+          corner-shape: bevel;
+          background-color: var(--s-color-surface-elevated);
           box-shadow: var(--s-shadow-sm);
         }
 
-        .reveal-card + .reveal-card {
-          margin-top: var(--p-space-6);
+        .telemetry-tile__value {
+          display: block;
+          font-family: var(--s-font-heading);
+          font-size: clamp(1.75rem, 1.3rem + 1.5vw, 2.5rem);
+          font-weight: 800;
+          color: var(--s-color-brand-primary);
+          line-height: 1.1;
+        }
+
+        .telemetry-tile__label {
+          display: block;
+          margin-block-start: var(--s-space-compact);
+          color: var(--s-color-text-secondary);
+          font-size: 0.875rem;
+        }
+
+        .cloud-divider {
+          display: flex;
+          align-items: center;
+          gap: var(--s-space-normal);
+          margin-block: var(--s-space-section);
+          padding-block: var(--s-space-compact);
+          font-family: var(--s-font-code);
+          font-size: 0.8125rem;
+          font-weight: 700;
+          color: var(--s-color-brand-primary);
+        }
+
+        .cloud-divider::before,
+        .cloud-divider::after {
+          content: "";
+          flex: 1;
+          block-size: 10px;
+          background-image: radial-gradient(circle, var(--s-color-halftone) 2px, transparent 2px);
+          background-size: 10px 10px;
+        }
+
+        .log-chapter {
+          padding: var(--s-space-spacious);
+          border: 2px solid var(--s-color-border-ink);
+          border-radius: var(--s-radius-bevel);
+          corner-shape: bevel;
+          background-color: var(--c-card-bg, var(--s-color-surface-elevated));
+          box-shadow: var(--s-shadow-md);
+        }
+
+        .log-chapter--menu {
+          border-radius: var(--s-radius-scoop);
+          corner-shape: scoop;
+          background-color: var(--s-color-surface-manila);
+        }
+
+        .log-chapter__script {
+          margin-block: 0 var(--s-space-compact);
+          font-family: var(--s-font-script);
+          font-size: 1.5rem;
+          font-weight: 400;
+          color: var(--s-color-brand-accent);
+        }
+
+        .log-chapter h2 {
+          margin-block: 0 var(--s-space-tight);
+        }
+
+        .log-chapter p {
+          margin-block: 0 var(--s-space-normal);
+          color: var(--s-color-text-secondary);
+        }
+
+        .log-chapter p:last-of-type {
+          margin-block-end: var(--s-space-normal);
+        }
+
+        .menu-list {
+          display: grid;
+          gap: var(--s-space-compact);
+          margin-block: var(--s-space-normal);
+          padding: var(--s-space-normal);
+          border: 2px dashed var(--s-color-border-ink);
+          border-radius: var(--s-radius-sm);
+          list-style: none;
+          font-family: var(--s-font-code);
+          font-size: 0.875rem;
+        }
+
+        .log-chapter__footer {
+          display: flex;
+          flex-wrap: wrap;
+          align-items: center;
+          justify-content: space-between;
+          gap: var(--s-space-tight);
+        }
+
+        .log-chapter__altitude {
+          display: inline-block;
+          padding-block: var(--s-space-subtle);
+          padding-inline: var(--s-space-tight);
+          border: 2px solid var(--s-color-border-ink);
+          border-radius: var(--s-radius-bevel);
+          corner-shape: bevel;
+          background-color: var(--s-color-surface-container);
+          font-family: var(--s-font-code);
+          font-size: 0.8125rem;
+          font-weight: 700;
+          color: var(--s-color-brand-primary);
+        }
+
+        .passport-stamp {
+          display: inline-flex;
+          flex-direction: column;
+          align-items: center;
+          padding-block: var(--s-space-compact);
+          padding-inline: var(--s-space-normal);
+          border: 3px double var(--s-color-brand-accent);
+          border-radius: var(--s-radius-sm);
+          font-family: var(--s-font-code);
+          font-size: 0.75rem;
+          font-weight: 700;
+          color: var(--s-color-brand-accent);
+          rotate: -4deg;
+        }
+
+        .flight-quote {
+          margin-block: var(--s-space-section);
+          margin-inline: 0;
+          padding: var(--s-space-spacious);
+          border: 2px solid var(--s-color-border-ink);
+          border-radius: var(--s-radius-bevel);
+          corner-shape: bevel;
+          background-color: var(--s-color-surface-elevated);
+          box-shadow: var(--s-shadow-md);
+          font-family: var(--s-font-heading);
+          font-size: clamp(1.3rem, 1.1rem + 0.9vw, 1.75rem);
+          font-style: italic;
+          font-weight: 500;
+          line-height: 1.35;
+          color: var(--s-color-text-primary);
+        }
+
+        .flight-quote footer {
+          margin-block-start: var(--s-space-normal);
+          font-family: var(--s-font-script);
+          font-size: 1.375rem;
+          font-style: normal;
+          color: var(--s-color-brand-primary);
+        }
+
+        .flight-colophon {
+          margin-block-start: var(--s-space-section);
+          padding: var(--s-space-comfortable);
+          border: 2px dashed var(--s-color-border-ink);
+          border-radius: var(--s-radius-scoop);
+          corner-shape: scoop;
+          background-color: var(--s-color-surface-container);
+          text-align: center;
+          font-family: var(--s-font-code);
+          font-size: 0.875rem;
+          font-weight: 700;
+          color: var(--s-color-text-secondary);
         }
       }
     </style>
   </head>
-  <body>
-    <div class="progress-bar" aria-hidden="true"></div>
+  <body data-screen="03 · Transatlantic Log">
+    <div class="flight-progress" aria-hidden="true"></div>
 
-    <main class="exercise-shell">
-      <p class="exercise-note">
-        Exercise 03 — the bar above should fill as you scroll; the cards below should reveal themselves on entry.
-        Currently neither happens. No JavaScript may be harmed in this exercise.
-      </p>
-
-      <h1>The compositor does the work</h1>
-      <p>
-        Scroll-driven animations run off the main thread. The browser maps scroll position to animation progress
-        directly — no events, no throttling, no jank.
-      </p>
-
-      <article class="reveal-card">
-        <h2>scroll()</h2>
-        <p>Ties animation progress to a scroll position: the document, a scroller, any overflow container you name.</p>
-      </article>
-
-      <article class="reveal-card">
-        <h2>view()</h2>
-        <p>
-          Ties progress to an element's own visibility inside its scroller. This is how an element animates itself into
-          view.
+    <main class="app-shell">
+      <header id="page-hero" class="log-hero">
+        <div class="hero-meta-row">
+          <span class="grommet-tag lab-03-badge"><span class="grommet-tag__hole" aria-hidden="true"></span>03</span>
+          <span class="lab-stamp lab-03-stamp">3,660 mi</span>
+        </div>
+        <h1 class="vt-lab-title lab-03-title">Transatlantic Flight Log</h1>
+        <p class="script-kicker">Flight AD-58 · Brussels → New York · 3,660 mi</p>
+        <p class="log-hero__lead page-lead">
+          Follow Flight AD-58 from Runway 25R through croissant service at 32,000 ft, golden hour, and touchdown at
+          Idlewild.
         </p>
-      </article>
+      </header>
 
-      <article class="reveal-card">
-        <h2>animation-range</h2>
+      <div class="page-content">
+        <figure class="cabin-porthole">
+          <img
+            src="../shared/art/cloud-cruise-jet.png"
+            alt="Vintage 1958 silver jet airliner cruising smoothly through a sunlit cerulean sky"
+          />
+          <figcaption>Cabin Window 12A · Cruising Altitude 32,000 ft</figcaption>
+        </figure>
+
+      <section class="telemetry-grid" aria-label="Flight summary">
+        <div class="telemetry-tile">
+          <span class="telemetry-tile__value">3,660 mi</span>
+          <span class="telemetry-tile__label">Great-circle transatlantic crossing</span>
+        </div>
+        <div class="telemetry-tile">
+          <span class="telemetry-tile__value">32,000 ft</span>
+          <span class="telemetry-tile__label">Smooth cruising altitude above weather</span>
+        </div>
+        <div class="telemetry-tile">
+          <span class="telemetry-tile__value">7h 45m</span>
+          <span class="telemetry-tile__label">Brussels National to New York Idlewild</span>
+        </div>
+      </section>
+
+      <div class="cloud-divider" aria-hidden="true">✦ 09:40 · Departure ✦</div>
+
+      <article class="log-chapter">
+        <p class="log-chapter__script">Chapter One · 09:40 CET</p>
+        <h2>Runway 25R · Wheels Up</h2>
         <p>
-          Decides where in the journey the animation starts and ends. Entry 10% to cover 35% reads like a sentence once
-          you've said it twice.
+          Four gleaming turbojets spool up into a confident hum as Brussels National slips past the rounded cabin
+          portholes. Morning rain beads diagonally across the glass before vanishing into bright silver mist.
         </p>
+        <p>
+          Row 12 settles back into deep cerulean wool seats as the landing gear tucks away with a crisp mechanical chime
+          and the nose climbs steadily toward the North Sea.
+        </p>
+        <div class="log-chapter__footer">
+          <span class="log-chapter__altitude">Altitude: 4,200 ft · Heading 285° West</span>
+        </div>
       </article>
 
-      <article class="reveal-card">
-        <h2>prefers-reduced-motion</h2>
-        <p>The guard rail. A state change that motion communicates must survive the motion being switched off.</p>
+      <div class="cloud-divider" aria-hidden="true">✦ 18,000 ft · Climb ✦</div>
+
+      <article class="log-chapter">
+        <p class="log-chapter__script">Chapter Two · 10:05 CET</p>
+        <h2>Above the Clouds · 18,000 ft</h2>
+        <p>
+          Suddenly the grey Belgian overcast breaks open into a luminous amphitheater of sunlit clouds. The wingtips
+          flash warm brass in crisp morning light while the seatbelt chime rings softly off.
+        </p>
+        <p>
+          Passengers click on brass reading lamps, unfold crisp morning broadsheets, and watch the English Channel gleam
+          between drifting cloud ribbons far below.
+        </p>
+        <div class="log-chapter__footer">
+          <span class="log-chapter__altitude">Altitude: 18,000 ft · Airspeed: 440 kt</span>
+        </div>
       </article>
+
+      <div class="cloud-divider" aria-hidden="true">✦ 32,000 ft · Clipper Galley ✦</div>
+
+      <article class="log-chapter log-chapter--menu">
+        <p class="log-chapter__script">Chapter Three · 11:15 CET · Inflight Menu</p>
+        <h2>Coffee &amp; Croissant Service · 32,000 ft</h2>
+        <p>
+          Stewards roll a polished mahogany cart down the aisle bearing warm flaky croissants, chilled butter curls, and
+          freshly pulled espresso poured into porcelain cups stamped with the navy Aero Dispatch crest.
+        </p>
+        <ul class="menu-list">
+          <li>✦ Café Espresso · Freshly Pulled in Galley B</li>
+          <li>✦ Warm Brussels Croissants &amp; Normandy Butter</li>
+          <li>✦ Chilled Blood Orange Juice · Crystal Tumbler</li>
+        </ul>
+        <p>
+          At thirty-two thousand feet above Shannon, the air is glassy smooth — not a single ripple disturbs the crema
+          on your saucer as the Irish coast fades behind the starboard wing.
+        </p>
+        <div class="log-chapter__footer">
+          <span class="log-chapter__altitude">Altitude: 32,000 ft · Galley Service Active</span>
+        </div>
+      </article>
+
+      <blockquote class="flight-quote">
+        “Halfway across the Atlantic, with warm espresso at your elbow and endless sky outside, six hours feels like a
+        weekend holiday.”
+        <footer>Captain H. Vermeer · Aero Dispatch Logbook, 1958</footer>
+      </blockquote>
+
+      <div class="cloud-divider" aria-hidden="true">✦ Mid-Atlantic · Golden Hour ✦</div>
+
+      <article class="log-chapter">
+        <p class="log-chapter__script">Chapter Four · 14:30 UTC</p>
+        <h2>Golden Hour Over the Atlantic</h2>
+        <p>
+          Chasing the sun westward stretches afternoon light into a slow, amber spectacle. The Stratocruiser lounge fills
+          with quiet conversation, fountain pens scratching postcards, and soft jazz drifting from the bulkhead speaker.
+        </p>
+        <p>
+          Far beneath the wing, the Atlantic shimmers like hammered brass — a reminder that crossing an ocean used to
+          take five days by steamer and now takes a single sunlit afternoon.
+        </p>
+        <div class="log-chapter__footer">
+          <span class="log-chapter__altitude">Altitude: 34,000 ft · Tailwind: +35 kt</span>
+        </div>
+      </article>
+
+      <div class="cloud-divider" aria-hidden="true">✦ Approach · Long Island ✦</div>
+
+      <article class="log-chapter">
+        <p class="log-chapter__script">Chapter Five · 11:55 EST</p>
+        <h2>Descent Into Idlewild</h2>
+        <p>
+          The cabin crew collects porcelain demitasse cups as the engines ease back for a gentle descent over Cape Cod
+          and Long Island Sound. Tiny sailboats trace white stitches across the bay.
+        </p>
+        <p>
+          Through the starboard windows, Manhattan’s skyline rises like an Art Deco lithograph on the horizon while
+          flaps extend smoothly toward Jamaica Bay.
+        </p>
+        <div class="log-chapter__footer">
+          <span class="log-chapter__altitude">Altitude: 3,800 ft · Approach Vector 31R</span>
+        </div>
+      </article>
+
+      <div class="cloud-divider" aria-hidden="true">✦ 12:25 EST · Arrival ✦</div>
+
+      <article class="log-chapter">
+        <p class="log-chapter__script">Chapter Six · 12:25 EST</p>
+        <h2>Touchdown · Passport Stamped</h2>
+        <p>
+          A feather-soft kiss of rubber on Idlewild tarmac draws polite applause from Row 12. You step down the sunlit
+          airstair to crisp New York air, carry-on hatbox in hand, five hours ahead of your watch in Brussels.
+        </p>
+        <p>
+          A crisp vermilion ink stamp lands in your passport. Welcome to New York — thank you for flying Aero Dispatch.
+        </p>
+        <div class="log-chapter__footer">
+          <span class="log-chapter__altitude">Docked · Idlewild International Arrival Hall</span>
+          <span class="passport-stamp"><span>ADMITTED · IDLEWILD</span><span>OCT 1958 · AD-58</span></span>
+        </div>
+      </article>
+
+        <footer class="flight-colophon">
+          <p>✦ Flight AD-58 Log Complete · Brussels National → New York Idlewild · 3,660 Miles Flown ✦</p>
+        </footer>
+      </div>
     </main>
   </body>
 </html>

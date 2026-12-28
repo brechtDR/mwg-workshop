@@ -1,111 +1,228 @@
 /**
- * Shared 3-Tier Design Tokens — Defying Gravity exercises
+ * Shared 3-Tier Design Tokens — Aero Dispatch · Est. 1958 (Pure 1950s Print Craft)
+ * Sunlit Rag Poster Paper Light (default) & Night Flight Dark.
  *
  * Ladder: Primitives (--p-*) -> Semantics (--s-*) -> Components (--c-*)
  * Components never reference a primitive directly.
  */
 
+@layer tokens, base, atoms, molecules, organisms, pages;
+
 @layer tokens {
   :root {
-    /* TIER 1: PRIMITIVES — raw, context-free values */
-    --p-color-neutral-0: oklch(100% 0 0);
-    --p-color-neutral-50: oklch(98% 0.005 60);
-    --p-color-neutral-100: oklch(94% 0.01 60);
-    --p-color-neutral-200: oklch(88% 0.015 60);
-    --p-color-neutral-400: oklch(62% 0.018 60);
-    --p-color-neutral-700: oklch(35% 0.02 60);
-    --p-color-neutral-800: oklch(22% 0.02 60);
-    --p-color-neutral-900: oklch(14% 0.02 60);
-    --p-color-neutral-950: oklch(8% 0.01 60);
+    /* TIER 1: PRIMITIVES — 1958 Pan Am / Sabena / TWA Print Palette */
+    --p-color-paper-0: oklch(98.2% 0.012 85);
+    --p-color-paper-50: oklch(94.5% 0.024 85);
+    --p-color-paper-100: oklch(90.5% 0.028 84);
+    --p-color-paper-200: oklch(82% 0.03 82);
+    --p-color-manila-light: oklch(93% 0.036 88);
+    --p-color-manila-dark: oklch(22% 0.032 248);
 
-    --p-color-brand-light: oklch(58% 0.22 355);
-    --p-color-brand-dark: oklch(72% 0.2 355);
-    --p-color-azure-light: oklch(55% 0.2 250);
-    --p-color-azure-dark: oklch(75% 0.18 250);
-    --p-color-amber-light: oklch(68% 0.18 65);
-    --p-color-amber-dark: oklch(82% 0.15 65);
+    --p-color-ivory-50: oklch(95.5% 0.015 85);
+    --p-color-ivory-200: oklch(82% 0.02 85);
 
-    --p-font-serif: "Playfair Display", Georgia, Cambria, serif;
-    --p-font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    --p-font-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+    --p-color-navy-600: oklch(36% 0.036 248);
+    --p-color-navy-700: oklch(28% 0.034 248);
+    --p-color-navy-800: oklch(22% 0.034 248);
+    --p-color-navy-900: oklch(18% 0.036 248);
+    --p-color-navy-950: oklch(13% 0.03 248);
 
-    --p-space-1: 4px;
-    --p-space-2: 8px;
-    --p-space-3: 12px;
-    --p-space-4: 16px;
-    --p-space-6: 24px;
-    --p-space-8: 32px;
-    --p-space-12: 48px;
+    --p-color-cerulean-light: oklch(46% 0.16 245);
+    --p-color-cerulean-light-hover: oklch(39% 0.16 245);
+    --p-color-sky-dark: oklch(72% 0.15 235);
+    --p-color-sky-dark-hover: oklch(80% 0.14 235);
+
+    --p-color-vermilion-light: oklch(53% 0.21 28);
+    --p-color-coral-dark: oklch(70% 0.18 28);
+
+    --p-color-seafoam-light: oklch(52% 0.11 178);
+    --p-color-seafoam-dark: oklch(74% 0.11 178);
+
+    --p-color-brass-light: oklch(76% 0.15 82);
+    --p-color-brass-text-light: oklch(44% 0.13 70);
+    --p-color-gold-dark: oklch(83% 0.14 82);
+
+    --p-color-danger-light: oklch(50% 0.21 25);
+    --p-color-danger-dark: oklch(70% 0.18 25);
+    --p-color-danger-surface-light: oklch(92% 0.045 28);
+    --p-color-danger-surface-dark: oklch(25% 0.065 28);
+
+    /* 1958 Mid-Century Aviation Typography */
+    --p-font-display: "Jost", "Futura", -apple-system, BlinkMacSystemFont, sans-serif;
+    --p-font-script: "Yellowtail", Georgia, cursive;
+    --p-font-body: "Jost", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --p-font-mono: "Courier Prime", "Courier New", ui-monospace, monospace;
+
+    --p-space-1: 0.25rem;
+    --p-space-2: 0.5rem;
+    --p-space-3: 0.75rem;
+    --p-space-4: 1rem;
+    --p-space-6: 1.5rem;
+    --p-space-8: 2rem;
+    --p-space-12: 3rem;
 
     --p-radius-sm: 6px;
-    --p-radius-md: 10px;
-    --p-radius-lg: 16px;
+    --p-radius-md: 12px;
+    --p-radius-bevel: 14px;
+    --p-radius-scoop: 18px;
+    --p-radius-squircle: 28px;
+    --p-radius-lg: 18px;
     --p-radius-full: 9999px;
 
     --p-duration-100: 100ms;
+    --p-duration-135: 135ms;
+    --p-duration-140: 140ms;
     --p-duration-150: 150ms;
+    --p-duration-165: 165ms;
+    --p-duration-180: 180ms;
+    --p-duration-190: 190ms;
     --p-duration-200: 200ms;
+    --p-duration-220: 220ms;
     --p-duration-300: 300ms;
+    --p-duration-320: 320ms;
+    --p-duration-380: 380ms;
+    --p-duration-440: 440ms;
     --p-duration-500: 500ms;
     --p-duration-800: 800ms;
+
+    --p-delay-35: 35ms;
+    --p-delay-70: 70ms;
+    --p-delay-80: 80ms;
 
     --p-ease-standard: cubic-bezier(0.2, 0, 0, 1);
     --p-ease-entrance: cubic-bezier(0, 0, 0.2, 1);
     --p-ease-exit: cubic-bezier(0.4, 0, 1, 1);
     --p-ease-emphasized: cubic-bezier(0.2, 0, 0, 1);
     --p-ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
+    --p-ease-glide: cubic-bezier(0.22, 1, 0.36, 1);
+    --p-ease-stamp: cubic-bezier(0.34, 1.28, 0.64, 1);
 
-    /* TIER 2: SEMANTIC — primitives given purpose */
-    color-scheme: light dark;
+    /* TIER 2: SEMANTIC — Sunlit Rag Poster Paper (Default) & Night Flight Dark */
+    color-scheme: light;
 
-    --s-color-surface: light-dark(var(--p-color-neutral-50), var(--p-color-neutral-950));
-    --s-color-surface-elevated: light-dark(var(--p-color-neutral-0), var(--p-color-neutral-900));
-    --s-color-surface-container: light-dark(var(--p-color-neutral-100), var(--p-color-neutral-800));
+    --s-color-surface: light-dark(var(--p-color-paper-50), var(--p-color-navy-950));
+    --s-color-surface-elevated: light-dark(var(--p-color-paper-0), var(--p-color-navy-900));
+    --s-color-surface-container: light-dark(var(--p-color-paper-100), var(--p-color-navy-800));
+    --s-color-surface-manila: light-dark(var(--p-color-manila-light), var(--p-color-manila-dark));
+    --s-color-surface-hover: light-dark(var(--p-color-paper-100), var(--p-color-navy-800));
 
-    --s-color-text-primary: light-dark(var(--p-color-neutral-900), var(--p-color-neutral-50));
-    --s-color-text-secondary: light-dark(var(--p-color-neutral-700), var(--p-color-neutral-200));
+    /* Mechanical Solari Split-Flap Surfaces (always deep cockpit ink with cream/brass flaps) */
+    --s-color-solari-board: light-dark(var(--p-color-navy-900), var(--p-color-navy-950));
+    --s-color-solari-tile: light-dark(var(--p-color-navy-800), var(--p-color-navy-900));
+    --s-color-solari-seam: light-dark(var(--p-color-navy-950), var(--p-color-navy-700));
+    --s-color-solari-ink: var(--p-color-ivory-50);
+    --s-color-solari-muted: var(--p-color-ivory-200);
+    --s-color-solari-brass: var(--p-color-gold-dark);
 
-    --s-color-brand-primary: light-dark(var(--p-color-brand-light), var(--p-color-brand-dark));
-    --s-color-brand-accent: light-dark(var(--p-color-azure-light), var(--p-color-azure-dark));
-    --s-color-brand-highlight: light-dark(var(--p-color-amber-light), var(--p-color-amber-dark));
+    /* Color-blocked Pan Am poster header */
+    --s-color-poster-banner-bg: light-dark(var(--p-color-cerulean-light), var(--p-color-navy-900));
+    --s-color-poster-banner-fg: var(--p-color-paper-0);
+    --s-color-poster-banner-pattern: light-dark(oklch(98% 0.01 85 / 0.11), oklch(72% 0.15 235 / 0.12));
 
-    --s-color-border-subtle: light-dark(var(--p-color-neutral-200), var(--p-color-neutral-800));
-    --s-color-border-strong: light-dark(var(--p-color-neutral-700), var(--p-color-neutral-200));
+    --s-color-text-primary: light-dark(var(--p-color-navy-900), var(--p-color-ivory-50));
+    --s-color-text-secondary: light-dark(var(--p-color-navy-600), var(--p-color-ivory-200));
+    --s-color-text-on-brand: light-dark(var(--p-color-paper-0), var(--p-color-navy-950));
+    --s-color-text-on-brass: var(--p-color-navy-900);
 
-    /* Dark mode is not only colour: shadows are re-tuned per scheme */
-    --s-shadow-sm: light-dark(0 1px 2px rgb(14 15 15 / 0.05), 0 1px 2px rgb(0 0 0 / 0.4));
-    --s-shadow-md: light-dark(0 4px 12px rgb(14 15 15 / 0.08), 0 4px 16px rgb(0 0 0 / 0.6));
-    --s-shadow-lg: light-dark(0 12px 32px rgb(14 15 15 / 0.12), 0 12px 40px rgb(0 0 0 / 0.8));
+    --s-color-brand-primary: light-dark(var(--p-color-cerulean-light), var(--p-color-sky-dark));
+    --s-color-brand-primary-hover: light-dark(
+      var(--p-color-cerulean-light-hover),
+      var(--p-color-sky-dark-hover)
+    );
+    --s-color-brand-accent: light-dark(var(--p-color-vermilion-light), var(--p-color-coral-dark));
+    --s-color-brand-seafoam: light-dark(var(--p-color-seafoam-light), var(--p-color-seafoam-dark));
+    --s-color-brand-highlight: light-dark(var(--p-color-brass-light), var(--p-color-gold-dark));
+    --s-color-brand-highlight-text: light-dark(
+      var(--p-color-brass-text-light),
+      var(--p-color-gold-dark)
+    );
+    --s-color-status-success: light-dark(var(--p-color-seafoam-light), var(--p-color-seafoam-dark));
+    --s-color-danger: light-dark(var(--p-color-danger-light), var(--p-color-danger-dark));
+    --s-color-danger-surface: light-dark(
+      var(--p-color-danger-surface-light),
+      var(--p-color-danger-surface-dark)
+    );
+
+    /* Crisp 2px Aviation Navy print outlines & halftones */
+    --s-color-border-ink: light-dark(var(--p-color-navy-900), var(--p-color-ivory-200));
+    --s-color-border-subtle: light-dark(var(--p-color-paper-200), var(--p-color-navy-700));
+    --s-color-border-strong: light-dark(var(--p-color-navy-900), var(--p-color-ivory-50));
+    --s-color-backdrop: light-dark(oklch(18% 0.036 248 / 0.28), oklch(8% 0.02 248 / 0.72));
+
+    /* Ben-Day halftone & sky washes */
+    --s-color-halftone: light-dark(oklch(46% 0.16 245 / 0.14), oklch(72% 0.15 235 / 0.16));
+    --s-color-halftone-warm: light-dark(oklch(76% 0.15 82 / 0.22), oklch(83% 0.14 82 / 0.14));
+    --s-color-sky-top: light-dark(oklch(55% 0.14 242), oklch(22% 0.04 248));
+    --s-color-sky-bottom: light-dark(oklch(82% 0.07 230), oklch(30% 0.05 245));
+
+    /* Hard 1950s Offset-Litho Print Shadows (mode-aware solid ink color) */
+    --s-shadow-color-sm: light-dark(oklch(18% 0.036 248 / 0.9), oklch(6% 0.02 248 / 0.95));
+    --s-shadow-color-md: light-dark(oklch(18% 0.036 248 / 0.92), oklch(6% 0.02 248 / 0.96));
+    --s-shadow-color-lg: light-dark(oklch(18% 0.036 248 / 0.95), oklch(6% 0.02 248 / 0.98));
+
+    --s-shadow-pressed: 0 0 0 var(--s-shadow-color-sm);
+    --s-shadow-sm: 3px 3px 0 var(--s-shadow-color-sm);
+    --s-shadow-md: 5px 5px 0 var(--s-shadow-color-md);
+    --s-shadow-lg: 7px 7px 0 var(--s-shadow-color-lg);
 
     --s-space-subtle: var(--p-space-1);
     --s-space-compact: var(--p-space-2);
+    --s-space-tight: var(--p-space-3);
     --s-space-normal: var(--p-space-4);
+    --s-space-comfortable: var(--p-space-6);
     --s-space-spacious: var(--p-space-8);
+    --s-space-section: var(--p-space-12);
 
     --s-radius-sm: var(--p-radius-sm);
     --s-radius-md: var(--p-radius-md);
+    --s-radius-bevel: var(--p-radius-bevel);
+    --s-radius-scoop: var(--p-radius-scoop);
+    --s-radius-squircle: var(--p-radius-squircle);
     --s-radius-lg: var(--p-radius-lg);
     --s-radius-full: var(--p-radius-full);
 
-    --s-font-heading: var(--p-font-serif);
-    --s-font-body: var(--p-font-sans);
+    --s-font-heading: var(--p-font-display);
+    --s-font-script: var(--p-font-script);
+    --s-font-body: var(--p-font-body);
     --s-font-code: var(--p-font-mono);
 
     --s-motion-duration-fast: var(--p-duration-100);
     --s-motion-duration-moderate: var(--p-duration-200);
     --s-motion-duration-deliberate: var(--p-duration-300);
 
+    --s-motion-duration-vt-root: var(--p-duration-180);
+    --s-motion-duration-vt-exit: var(--p-duration-135);
+    --s-motion-duration-vt-enter: var(--p-duration-320);
+    --s-motion-duration-vt-badge: var(--p-duration-380);
+    --s-motion-duration-vt-title: var(--p-duration-440);
+    --s-motion-duration-vt-stamp: var(--p-duration-440);
+    --s-motion-duration-vt-title-out: var(--p-duration-140);
+    --s-motion-duration-vt-title-in: var(--p-duration-220);
+
+    --s-motion-delay-vt-title: var(--p-delay-35);
+    --s-motion-delay-vt-stamp: var(--p-delay-70);
+    --s-motion-delay-vt-title-in: var(--p-delay-80);
+    --s-motion-delay-vt-enter: var(--p-duration-165);
+    --s-motion-delay-vt-lead: var(--p-duration-190);
+
     --s-motion-ease-standard: var(--p-ease-standard);
     --s-motion-ease-entrance: var(--p-ease-entrance);
     --s-motion-ease-exit: var(--p-ease-exit);
     --s-motion-ease-spring: var(--p-ease-spring);
+    --s-motion-ease-vt: var(--p-ease-glide);
+    --s-motion-ease-stamp: var(--p-ease-stamp);
   }
 
-  /* Manual override: system, or the opposite of system. */
+  /* Theme overrides: Poster Paper Light (default), Night Flight Dark, or System Auto */
   :root[data-theme="light"] {
     color-scheme: light;
   }
+
   :root[data-theme="dark"] {
     color-scheme: dark;
+  }
+
+  :root[data-theme="auto"] {
+    color-scheme: light dark;
   }
 }

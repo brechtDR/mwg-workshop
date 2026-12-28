@@ -167,7 +167,7 @@ Smoothly animates an anchored popover or tooltip popping into view and fading/tr
 
   /* Backdrop animation (if modal popover) */
   [popover]::backdrop {
-    background-color: rgb(0 0 0 / 0);
+    background-color: transparent;
     transition:
       background-color var(--s-motion-duration-moderate) var(--s-motion-ease-standard),
       display var(--s-motion-duration-moderate),
@@ -176,10 +176,10 @@ Smoothly animates an anchored popover or tooltip popping into view and fading/tr
   }
 
   [popover]:popover-open::backdrop {
-    background-color: light-dark(rgb(14 15 15 / 0.2), rgb(0 0 0 / 0.6));
+    background-color: var(--s-color-backdrop);
 
     @starting-style {
-      background-color: rgb(0 0 0 / 0);
+      background-color: transparent;
     }
   }
 }
@@ -191,10 +191,7 @@ Animates the dropdown picker container unfolding or fading in, alongside smooth 
 
 ```css
 @layer molecules.select {
-  /* Ensure keyword interpolation is enabled */
-  :root {
-    interpolate-size: allow-keywords;
-  }
+  /* Note: shared/base.css already declares interpolate-size: allow-keywords on :root */
 
   /* Opt in to customizable select */
   .custom-select,

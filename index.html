@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Aero Dispatch · Est. 1958 — Departure Lounge</title>
+    <link rel="icon" href="data:," />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Jost:ital,wght@0,400;0,500;0,700;0,800;1,400&family=Yellowtail&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./shared/tokens.css" />
+    <link rel="stylesheet" href="./shared/base.css" />
+    <link rel="expect" href="#departure-hub" blocking="render" />
+    <script type="module" src="./shared/workshop-bar.js" blocking="render"></script>
+    <style>
+      @layer pages.hub {
+        .hub-shell {
+          max-inline-size: 66rem;
+          margin-inline: auto;
+          padding-block: var(--s-space-spacious) var(--s-space-section);
+          padding-inline: var(--s-space-normal);
+        }
+
+        .poster-banner {
+          position: relative;
+          margin-block-end: var(--s-space-section);
+          padding-block: var(--s-space-spacious);
+          padding-inline: var(--s-space-spacious);
+          border: 2px solid var(--s-color-border-ink);
+          border-radius: var(--s-radius-bevel);
+          corner-shape: bevel;
+          background-color: var(--s-color-poster-banner-bg);
+          background-image:
+            repeating-linear-gradient(
+              45deg,
+              var(--s-color-poster-banner-pattern) 0 1px,
+              transparent 1px 28px
+            ),
+            repeating-linear-gradient(
+              -45deg,
+              var(--s-color-poster-banner-pattern) 0 1px,
+              transparent 1px 28px
+            );
+          color: var(--s-color-poster-banner-fg);
+          box-shadow: var(--s-shadow-lg);
+        }
+
+        .poster-banner__script {
+          margin-block: 0 var(--s-space-compact);
+          font-family: var(--s-font-script);
+          font-size: clamp(1.5rem, 1.25rem + 0.9vw, 2.15rem);
+          font-weight: 400;
+          line-height: 1.2;
+          color: var(--s-color-brand-highlight);
+        }
+
+        .poster-banner h1 {
+          margin-block: 0 var(--s-space-tight);
+          color: var(--s-color-poster-banner-fg);
+        }
+
+        .poster-banner__lead {
+          margin-block: 0;
+          max-inline-size: 46ch;
+          font-size: 1.125rem;
+          opacity: 0.94;
+        }
+
+        .poster-banner__stars {
+          display: flex;
+          flex-wrap: wrap;
+          align-items: center;
+          gap: var(--s-space-tight);
+          margin-block-start: var(--s-space-comfortable);
+          font-family: var(--s-font-code);
+          font-size: 0.875rem;
+          font-weight: 700;
+        }
+
+        .hub-section {
+          margin-block-end: var(--s-space-section);
+        }
+
+        .hub-section__header {
+          display: flex;
+          flex-wrap: wrap;
+          align-items: baseline;
+          justify-content: space-between;
+          gap: var(--s-space-tight);
+          margin-block-end: var(--s-space-comfortable);
+          padding-block-end: var(--s-space-compact);
+          border-block-end: 2px dashed var(--s-color-border-ink);
+        }
+
+        .hub-section__title {
+          margin: 0;
+          font-family: var(--s-font-script);
+          font-size: clamp(1.625rem, 1.35rem + 0.8vw, 2.125rem);
+          font-weight: 400;
+          color: var(--s-color-brand-primary);
+        }
+
+        .hub-section__count {
+          font-family: var(--s-font-code);
+          font-size: 0.8125rem;
+          font-weight: 700;
+          color: var(--s-color-text-secondary);
+        }
+
+        .screen-grid {
+          display: grid;
+          grid-template-columns: repeat(auto-fill, minmax(min(18.5rem, 100%), 1fr));
+          gap: var(--s-space-comfortable);
+        }
+
+        .screen-card {
+          display: flex;
+          flex-direction: column;
+          gap: var(--s-space-tight);
+          padding: var(--s-space-comfortable);
+          border: 2px solid var(--s-color-border-ink);
+          border-radius: var(--s-radius-bevel);
+          corner-shape: bevel;
+          background-color: var(--s-color-surface-elevated);
+          box-shadow: var(--s-shadow-md);
+          color: inherit;
+          text-decoration: none;
+          transition:
+            background-color var(--s-motion-duration-fast) var(--s-motion-ease-standard),
+            box-shadow var(--s-motion-duration-fast) var(--s-motion-ease-standard);
+
+          &:hover {
+            background-color: var(--s-color-surface-container);
+            box-shadow: var(--s-shadow-lg);
+          }
+        }
+
+        .screen-card__top {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: var(--s-space-compact);
+        }
+
+        .screen-card h2 {
+          margin: 0;
+          font-size: 1.375rem;
+        }
+
+        .screen-card p {
+          margin: 0;
+          color: var(--s-color-text-secondary);
+          font-size: 0.9375rem;
+        }
+
+        /* Unique per-lab Focal Trio View Transition names (badge, stamp, title) */
+        .lab-01-badge { view-transition-name: lab-01-badge; }
+        .lab-01-stamp { view-transition-name: lab-01-stamp; }
+        .lab-01-title { view-transition-name: lab-01-title; }
+
+        .lab-02-badge { view-transition-name: lab-02-badge; }
+        .lab-02-stamp { view-transition-name: lab-02-stamp; }
+        .lab-02-title { view-transition-name: lab-02-title; }
+
+        .lab-03-badge { view-transition-name: lab-03-badge; }
+        .lab-03-stamp { view-transition-name: lab-03-stamp; }
+        .lab-03-title { view-transition-name: lab-03-title; }
+
+        .lab-04-badge { view-transition-name: lab-04-badge; }
+        .lab-04-stamp { view-transition-name: lab-04-stamp; }
+        .lab-04-title { view-transition-name: lab-04-title; }
+
+        .lab-05-badge { view-transition-name: lab-05-badge; }
+        .lab-05-stamp { view-transition-name: lab-05-stamp; }
+        .lab-05-title { view-transition-name: lab-05-title; }
+
+        .lab-06-badge { view-transition-name: lab-06-badge; }
+        .lab-06-stamp { view-transition-name: lab-06-stamp; }
+        .lab-06-title { view-transition-name: lab-06-title; }
+
+        .lab-07-badge { view-transition-name: lab-07-badge; }
+        .lab-07-stamp { view-transition-name: lab-07-stamp; }
+        .lab-07-title { view-transition-name: lab-07-title; }
+      }
+    </style>
+  </head>
+  <body data-hub="true">
+    <main id="departure-hub" class="hub-shell hub-stage">
+      <header class="poster-banner">
+        <p class="poster-banner__script">Brussels · New York · Tokyo · Rome · Est. 1958</p>
+        <h1>Departure Lounge</h1>
+        <p class="poster-banner__lead">
+          Golden-age jet service across four continents — scalloped boarding stubs, espresso in the Clipper Lounge, and
+          sunlit window seats above the Atlantic clouds.
+        </p>
+        <div class="poster-banner__stars">
+          <span class="starburst" aria-hidden="true">✦</span>
+          <span>Flight AD-58 Boarding at Gate B4</span>
+          <span class="starburst" aria-hidden="true">✦</span>
+          <span>Daily Jet Clipper Departures</span>
+        </div>
+      </header>
+
+      <section class="hub-section" aria-labelledby="section-passenger">
+        <div class="hub-section__header">
+          <p id="section-passenger" class="hub-section__title">Passenger Journey</p>
+          <span class="hub-section__count">3 Departure Screens</span>
+        </div>
+        <div class="screen-grid">
+          <a class="screen-card" href="./01-boarding-pass/">
+            <div class="screen-card__top">
+              <span class="grommet-tag lab-01-badge"><span class="grommet-tag__hole" aria-hidden="true"></span>01</span>
+              <span class="lab-stamp lab-01-stamp">Flight AD-58</span>
+            </div>
+            <h2 class="vt-lab-title lab-01-title">Brussels → New York</h2>
+            <p>
+              Scalloped paper boarding stub to Idlewild with live Gate B4 boarding status and Clipper Lounge details.
+            </p>
+          </a>
+
+          <a class="screen-card" href="./02-select/">
+            <div class="screen-card__top">
+              <span class="grommet-tag lab-02-badge"><span class="grommet-tag__hole" aria-hidden="true"></span>02</span>
+              <span class="lab-stamp lab-02-stamp">Route Desk</span>
+            </div>
+            <h2 class="vt-lab-title lab-02-title">Destination &amp; Cabin Picker</h2>
+            <p>
+              Select your next international route — Paris, New York, Tokyo, or Rome — with framed poster thumbnails and
+              cabin perks.
+            </p>
+          </a>
+
+          <a class="screen-card" href="./03-scroll/">
+            <div class="screen-card__top">
+              <span class="grommet-tag lab-03-badge"><span class="grommet-tag__hole" aria-hidden="true"></span>03</span>
+              <span class="lab-stamp lab-03-stamp">3,660 mi</span>
+            </div>
+            <h2 class="vt-lab-title lab-03-title">Transatlantic Flight Log</h2>
+            <p>
+              Follow Flight AD-58 from Runway 25R through croissant service at 32,000 ft, golden hour, and touchdown at
+              Idlewild.
+            </p>
+          </a>
+        </div>
+      </section>
+
+      <section class="hub-section" aria-labelledby="section-terminal">
+        <div class="hub-section__header">
+          <p id="section-terminal" class="hub-section__title">Terminal &amp; Flagship</p>
+          <span class="hub-section__count">2 Operations Screens</span>
+        </div>
+        <div class="screen-grid">
+          <a class="screen-card" href="./04-density/">
+            <div class="screen-card__top">
+              <span class="grommet-tag lab-04-badge"><span class="grommet-tag__hole" aria-hidden="true"></span>04</span>
+              <span class="lab-stamp lab-04-stamp">Solari Board</span>
+            </div>
+            <h2 class="vt-lab-title lab-04-title">Terminal Dispatch Board</h2>
+            <p>
+              Mechanical split-flap departures across the Main Concourse and Gate Podium with Compact, Standard, and
+              Lounge views.
+            </p>
+          </a>
+
+          <a class="screen-card" href="./07-design-md/">
+            <div class="screen-card__top">
+              <span class="grommet-tag lab-07-badge"><span class="grommet-tag__hole" aria-hidden="true"></span>07</span>
+              <span class="lab-stamp lab-07-stamp">Flagship</span>
+            </div>
+            <h2 class="vt-lab-title lab-07-title">Aero Dispatch Home</h2>
+            <p>
+              Our flagship transatlantic departure showcase built straight from the 1958 Airline Graphic Standards
+              Manual.
+            </p>
+          </a>
+        </div>
+      </section>
+
+      <section class="hub-section" aria-labelledby="section-lounges">
+        <div class="hub-section__header">
+          <p id="section-lounges" class="hub-section__title">Poster Wall &amp; Telegraph</p>
+          <span class="hub-section__count">2 Lounge Screens</span>
+        </div>
+        <div class="screen-grid">
+          <a class="screen-card" href="./05-carousel/">
+            <div class="screen-card__top">
+              <span class="grommet-tag lab-05-badge"><span class="grommet-tag__hole" aria-hidden="true"></span>05</span>
+              <span class="lab-stamp lab-05-stamp">6 Posters</span>
+            </div>
+            <h2 class="vt-lab-title lab-05-title">Vintage Travel Posters</h2>
+            <p>
+              Browse six collector-edition 1958 destination prints from Paris and Tokyo to Rio de Janeiro and Zurich.
+            </p>
+          </a>
+
+          <a class="screen-card" href="./06-swipe/">
+            <div class="screen-card__top">
+              <span class="grommet-tag lab-06-badge"><span class="grommet-tag__hole" aria-hidden="true"></span>06</span>
+              <span class="lab-stamp lab-06-stamp">Telegraph</span>
+            </div>
+            <h2 class="vt-lab-title lab-06-title">Crew Telegraph Dispatches</h2>
+            <p>
+              Clear pneumatic-tube galley slips, Gate B4 boarding calls, North Atlantic weather notes, and luggage
+              confirmations.
+            </p>
+          </a>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

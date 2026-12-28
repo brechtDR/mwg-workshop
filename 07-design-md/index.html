@@ -1,109 +1,111 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="color-scheme" content="light dark" />
-    <title>Exercise 07 — The visual contract</title>
+    <title>Aero Dispatch · Est. 1958 — Flagship Booking Page</title>
+    <link rel="icon" href="data:," />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700&family=JetBrains+Mono:wght@400;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Jost:ital,wght@0,400;0,500;0,700;0,800;1,400&family=Yellowtail&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="../shared/tokens.css" />
     <link rel="stylesheet" href="../shared/base.css" />
+    <link rel="expect" href="#page-hero" blocking="render" />
+    <script type="module" src="../shared/workshop-bar.js" blocking="render"></script>
     <style>
-      @layer molecules.hero {
-        .hero {
-          display: grid;
-          grid-template-columns: 1fr 1fr;
-          gap: 40px;
-          align-items: center;
-          padding: 60px 40px;
-          margin-top: 24px;
-          background: #ffffff;
-          border-radius: 12px;
-          box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
-          font-family: Inter, Helvetica, Arial, sans-serif;
-          color: #111827;
-          transition:
-            transform 0.2s,
-            box-shadow 0.2s;
+      @layer pages.flagship {
+        .app-shell {
+          max-inline-size: 64rem;
         }
 
-        .hero:hover {
-          transform: translateY(-4px);
-          box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.15);
-        }
-
-        .hero__eyebrow {
-          margin: 0 0 12px;
-          color: #2563eb;
-          font-size: 14px;
-          font-weight: 600;
-        }
-
-        .hero h1 {
-          margin: 0 0 16px;
-          font-family: Inter, Helvetica, Arial, sans-serif;
-          font-size: 44px;
-          line-height: 1.1;
-        }
-
-        .hero__lead {
-          margin: 0 0 28px;
-          color: #6b7280;
-          font-size: 18px;
-        }
-
-        .hero__cta {
-          display: inline-block;
-          padding: 12px 22px;
-          background: #2563eb;
-          color: #ffffff;
-          border-radius: 8px;
-          font-weight: 600;
-          text-decoration: none;
-        }
-
-        .hero__cta:hover {
-          background: #1d4ed8;
-          transform: scale(1.05);
-        }
+        .lab-07-badge { view-transition-name: lab-07-badge; }
+        .lab-07-stamp { view-transition-name: lab-07-stamp; }
+        .lab-07-title { view-transition-name: lab-07-title; }
 
         .hero__media {
-          aspect-ratio: 4 / 3;
-          background: linear-gradient(135deg, #e0e7ff, #c7d2fe);
-          border-radius: 12px;
-        }
-      }
-
-      @layer pages {
-        .exercise-shell {
-          max-width: 64rem;
+          view-transition-name: page-hero-media;
+          view-transition-class: stage-surface;
         }
       }
     </style>
   </head>
-  <body>
-    <main class="exercise-shell">
-      <p class="exercise-note">
-        Exercise 07 — this hero is the "before": what an agent guesses without a design contract. Ask your agent to read
-        <code>DESIGN.md</code> in this folder first, then rebuild it. Then lint the contract and break it on purpose.
-      </p>
-
-      <section class="hero" aria-labelledby="hero-title">
-        <div>
-          <p class="hero__eyebrow">Next-gen platform</p>
-          <h1 id="hero-title">Unlock the power of modern UI</h1>
-          <p class="hero__lead">
-            Revolutionize your workflow with cutting-edge solutions that empower teams to build faster than ever before.
+  <body data-screen="07 · Flagship Booking">
+    <main class="app-shell">
+      <section id="page-hero" class="hero" aria-labelledby="hero-title">
+        <div class="hero__content">
+          <div class="hero-meta-row">
+            <span class="grommet-tag lab-07-badge"><span class="grommet-tag__hole" aria-hidden="true"></span>07</span>
+            <span class="lab-stamp lab-07-stamp">Flagship</span>
+          </div>
+          <h1 id="hero-title" class="vt-lab-title lab-07-title">Aero Dispatch Home</h1>
+          <p class="hero__kicker page-kicker">Aero Dispatch · Est. 1958 · Flight AD-58</p>
+          <p class="hero__lead page-lead">
+            Our flagship transatlantic departure showcase built straight from the 1958 Airline Graphic Standards Manual.
           </p>
-          <a class="hero__cta" href="#">Get started</a>
+          <div class="hero__actions page-hero-aside">
+            <a class="hero__cta" href="#featured-routes">Book flight</a>
+            <span class="hero__stamp">Nonstop · Daily 09:40</span>
+          </div>
         </div>
-        <div class="hero__media" role="img" aria-label="Placeholder illustration"></div>
+
+        <figure class="hero__media">
+          <img
+            class="hero__poster"
+            src="../shared/art/booking-hero-poster.png"
+            alt="1958 Aero Dispatch lithograph travel poster of a silver jetliner climbing into a sunlit cerulean sky"
+          />
+          <figcaption class="hero__caption">Brussels · New York · Tokyo · Rome — Est. 1958</figcaption>
+        </figure>
       </section>
+
+      <div class="page-content">
+        <hr class="section-divider" />
+
+        <section id="featured-routes" class="routes" aria-labelledby="routes-title">
+        <p class="routes__kicker">Spring Clipper Schedule</p>
+        <h2 id="routes-title">Signature Clipper Departures</h2>
+
+        <div class="routes__grid">
+          <article class="route-card">
+            <img
+              class="route-card__poster"
+              src="../shared/art/dest-paris.png"
+              alt="1958 vintage travel poster for Paris Orly"
+            />
+            <div class="route-card__body">
+              <span class="route-card__stamp">Flight AD-12 · 1h 10m</span>
+              <h3>Paris · Orly</h3>
+              <p>
+                Champagne Clipper morning service with guaranteed window seats and same-day boulevard arrivals from
+                Brussels National.
+              </p>
+              <a class="route-card__link" href="../02-select/">Select cabin</a>
+            </div>
+          </article>
+
+          <article class="route-card">
+            <img
+              class="route-card__poster"
+              src="../shared/art/dest-tokyo.png"
+              alt="1958 vintage travel poster for Tokyo Haneda"
+            />
+            <div class="route-card__body">
+              <span class="route-card__stamp">Flight AD-19 · 13h 20m</span>
+              <h3>Tokyo · Haneda</h3>
+              <p>
+                Transpolar Sleeper Berth cabins with crisp linen turn-down service and sunrise views over Mount Fuji on
+                approach.
+              </p>
+              <a class="route-card__link" href="../02-select/">Select cabin</a>
+            </div>
+          </article>
+          </div>
+        </section>
+      </div>
     </main>
   </body>
 </html>
