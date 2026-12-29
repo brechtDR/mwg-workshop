@@ -12,7 +12,7 @@ const MIME_TYPES = {
   ".js": "text/javascript; charset=utf-8",
   ".mjs": "text/javascript; charset=utf-8",
   ".json": "application/json; charset=utf-8",
-  ".md": "text/markdown; charset=utf-8",
+  ".md": "text/plain; charset=utf-8",
   ".svg": "image/svg+xml",
   ".png": "image/png",
   ".jpg": "image/jpeg",
@@ -88,7 +88,7 @@ server.listen(PORT, "127.0.0.1", () => {
   console.log(`    02  http://localhost:${PORT}/02-select/         (Destination & Cabin Picker)`);
   console.log(`    03  http://localhost:${PORT}/03-scroll/         (Transatlantic Flight Log)`);
   console.log(`    04  http://localhost:${PORT}/04-density/        (Terminal Dispatch Board)`);
-  console.log(`    07  http://localhost:${PORT}/07-design-md/      (Flagship Booking Page)`);
+  console.log(`    07  http://localhost:${PORT}/07-design-md/This_will_be_the_design_md_later.md (Graphic Standards)`);
   console.log(`    05  http://localhost:${PORT}/05-carousel/       (Vintage Travel Posters)`);
   console.log(`    06  http://localhost:${PORT}/06-swipe/          (In-Flight Crew Dispatches)\n`);
 });

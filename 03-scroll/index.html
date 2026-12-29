@@ -18,67 +18,292 @@
     <script type="module" src="../shared/workshop-bar.js" blocking="render"></script>
     <style>
       @layer pages.flight-log {
+        .app-shell {
+          max-inline-size: 58rem;
+        }
+
         .lab-03-badge { view-transition-name: lab-03-badge; }
         .lab-03-stamp { view-transition-name: lab-03-stamp; }
         .lab-03-title { view-transition-name: lab-03-title; }
       }
 
       @layer organisms.flight-log {
-        .flight-progress {
-          position: fixed;
-          inset-block-start: 0;
-          inset-inline: 0;
-          block-size: 5px;
-          background-color: var(--c-progress-color, var(--s-color-brand-accent));
-          transform-origin: left center;
-          z-index: 20;
-        }
-
         .log-hero {
-          padding-block: var(--s-space-comfortable) var(--s-space-spacious);
-          margin-block-end: var(--s-space-spacious);
+          margin-block-end: var(--s-space-comfortable);
         }
 
         .log-hero h1 {
-          margin-block: 0 var(--s-space-subtle);
+          margin-block: 0 var(--s-space-compact);
         }
 
         .log-hero__lead {
           margin: 0;
           max-inline-size: 56ch;
-          font-size: 1.1875rem;
+          font-size: 1.125rem;
           color: var(--s-color-text-secondary);
         }
 
-        .cabin-porthole {
-          margin-block: var(--s-space-spacious) 0;
-          margin-inline: 0;
-          padding: var(--s-space-spacious);
+        /* Sticky Riveted 1958 Airplane Cabin Porthole */
+        .porthole-stage {
+          position: sticky;
+          inset-block-start: var(--s-space-normal);
+          z-index: 10;
+          margin-block-end: var(--s-space-spacious);
+        }
+
+        .porthole-bezel {
+          position: relative;
+          padding-block: var(--s-space-normal);
+          padding-inline: var(--s-space-comfortable);
           border: 3px solid var(--s-color-border-ink);
           border-radius: var(--s-radius-squircle);
           corner-shape: squircle;
-          background-image:
-            radial-gradient(circle, var(--s-color-halftone) 1.5px, transparent 1.5px),
-            linear-gradient(180deg, var(--s-color-sky-top), var(--s-color-sky-bottom));
-          background-size:
-            14px 14px,
-            100% 100%;
+          background-color: var(--s-color-surface-elevated);
           box-shadow: var(--s-shadow-lg);
         }
 
-        .cabin-porthole img {
-          inline-size: 100%;
-          max-inline-size: 38rem;
-          margin-inline: auto;
+        .rivet {
+          position: absolute;
+          inline-size: 0.5rem;
+          block-size: 0.5rem;
+          border: 2px solid var(--s-color-border-ink);
+          border-radius: var(--s-radius-full);
+          background-color: var(--s-color-brand-highlight);
+          pointer-events: none;
         }
 
-        .cabin-porthole figcaption {
-          margin-block-start: var(--s-space-normal);
-          text-align: center;
+        .rivet--tl {
+          inset-block-start: 0.75rem;
+          inset-inline-start: 0.85rem;
+        }
+
+        .rivet--tr {
+          inset-block-start: 0.75rem;
+          inset-inline-end: 0.85rem;
+        }
+
+        .rivet--bl {
+          inset-block-end: 0.75rem;
+          inset-inline-start: 0.85rem;
+        }
+
+        .rivet--br {
+          inset-block-end: 0.75rem;
+          inset-inline-end: 0.85rem;
+        }
+
+        .porthole-window {
+          overflow: hidden;
+          border: 2px solid var(--s-color-border-ink);
+          border-radius: var(--s-radius-squircle);
+          corner-shape: squircle;
+          background-color: var(--s-color-surface);
+        }
+
+        /* Top BRU -> IDL Crossing Progress Bar (ready for scroll() timeline) */
+        .route-bar {
+          display: grid;
+          grid-template-columns: auto minmax(0, 1fr) auto;
+          align-items: center;
+          gap: var(--s-space-normal);
+          padding-block: var(--s-space-compact);
+          padding-inline: var(--s-space-normal);
+          border-block-end: 2px solid var(--s-color-border-ink);
+          background-color: var(--s-color-surface-elevated);
+        }
+
+        .route-code {
           font-family: var(--s-font-code);
-          font-size: 0.8125rem;
+          font-size: 0.875rem;
           font-weight: 700;
-          color: var(--s-color-poster-banner-fg);
+          color: var(--s-color-brand-primary);
+        }
+
+        .route-track {
+          position: relative;
+          display: flex;
+          align-items: center;
+          block-size: 1.35rem;
+          container-type: inline-size;
+        }
+
+        .route-rail {
+          position: absolute;
+          inset-inline: 0;
+          block-size: 0.375rem;
+          border: 1px solid var(--s-color-border-ink);
+          border-radius: var(--s-radius-full);
+          background-color: var(--s-color-surface);
+        }
+
+        .flight-progress {
+          position: absolute;
+          inset-inline: 0;
+          block-size: 0.375rem;
+          border-radius: var(--s-radius-full);
+          background-image: linear-gradient(90deg, var(--s-color-brand-primary), var(--s-color-brand-accent));
+          transform-origin: 0% 50%;
+          scale: 0.08 1;
+        }
+
+        .route-plane {
+          position: absolute;
+          inset-inline-start: 0;
+          font-size: 1.125rem;
+          line-height: 1;
+          color: var(--s-color-brand-accent);
+        }
+
+        /* Sunlit Ben-Day Halftone Sky Banner + Layered Clouds + True-Alpha Jetliner */
+        .sky-banner {
+          position: relative;
+          block-size: 11rem;
+          overflow: clip;
+          container-type: inline-size;
+          background-image: linear-gradient(
+            180deg,
+            var(--s-color-sky-top) 0%,
+            var(--s-color-sky-bottom) 70%,
+            var(--s-color-surface) 100%
+          );
+        }
+
+        .halftone-sky {
+          position: absolute;
+          inset: 0;
+          background-image: radial-gradient(circle, var(--s-color-halftone) 1.5px, transparent 1.5px);
+          background-size: 10px 10px;
+          pointer-events: none;
+        }
+
+        .golden-hour-layer {
+          position: absolute;
+          inset: 0;
+          background-image: linear-gradient(
+            180deg,
+            var(--s-color-golden-top) 0%,
+            var(--s-color-golden-mid) 62%,
+            transparent 100%
+          );
+          opacity: 0;
+          pointer-events: none;
+        }
+
+        .cloud-layer-back,
+        .cloud-layer-front {
+          position: absolute;
+          inset: 0;
+          pointer-events: none;
+        }
+
+        .cloud {
+          position: absolute;
+          display: block;
+          border-radius: var(--s-radius-full);
+          background-color: var(--s-color-cloud);
+          box-shadow: 0 2px 0 var(--s-color-cloud-shadow);
+
+          &::before,
+          &::after {
+            content: "";
+            position: absolute;
+            border-radius: var(--s-radius-full);
+            background-color: inherit;
+          }
+
+          &::before {
+            inline-size: 52%;
+            block-size: 145%;
+            inset-block-start: -68%;
+            inset-inline-start: 16%;
+          }
+
+          &::after {
+            inline-size: 40%;
+            block-size: 118%;
+            inset-block-start: -46%;
+            inset-inline-end: 16%;
+          }
+        }
+
+        .cloud--a {
+          inline-size: 7.5rem;
+          block-size: 1.7rem;
+          inset-block-start: 2.4rem;
+          inset-inline-start: 8%;
+          opacity: 0.78;
+        }
+
+        .cloud--b {
+          inline-size: 9.2rem;
+          block-size: 2rem;
+          inset-block-start: 4rem;
+          inset-inline-start: 38%;
+          opacity: 0.74;
+        }
+
+        .cloud--c {
+          inline-size: 8rem;
+          block-size: 1.8rem;
+          inset-block-start: 2rem;
+          inset-inline-start: 68%;
+          opacity: 0.78;
+        }
+
+        .cloud--d {
+          inline-size: 11rem;
+          block-size: 2.3rem;
+          inset-block-start: 6rem;
+          inset-inline-start: 18%;
+          opacity: 0.94;
+        }
+
+        .cloud--e {
+          inline-size: 12.5rem;
+          block-size: 2.5rem;
+          inset-block-start: 5.4rem;
+          inset-inline-start: 56%;
+          opacity: 0.92;
+        }
+
+        .horizon-row {
+          position: absolute;
+          inset-inline: var(--s-space-comfortable);
+          inset-block-end: var(--s-space-compact);
+          display: flex;
+          align-items: center;
+          gap: var(--s-space-tight);
+          font-family: var(--s-font-code);
+          font-size: 0.75rem;
+          font-weight: 700;
+          color: var(--s-color-text-primary);
+        }
+
+        .horizon-tag {
+          white-space: nowrap;
+        }
+
+        .horizon-dash {
+          flex: 1;
+          border-block-start: 2px dashed var(--s-color-border-ink);
+          opacity: 0.45;
+        }
+
+        /* True-alpha 1958 jetliner resting at Runway 25R, ready for scroll() flight path */
+        .jet-craft {
+          position: absolute;
+          inset-inline-start: var(--s-space-normal);
+          inset-block-end: 1.35rem;
+          inline-size: 9.5rem;
+          block-size: 4.5rem;
+          z-index: 2;
+        }
+
+        .jet-craft img {
+          inline-size: 100%;
+          block-size: 100%;
+          object-fit: contain;
+          filter: drop-shadow(0 4px 0 var(--s-color-jet-shadow));
         }
 
         .telemetry-grid {
@@ -123,15 +348,15 @@
           font-size: 0.8125rem;
           font-weight: 700;
           color: var(--s-color-brand-primary);
-        }
 
-        .cloud-divider::before,
-        .cloud-divider::after {
-          content: "";
-          flex: 1;
-          block-size: 10px;
-          background-image: radial-gradient(circle, var(--s-color-halftone) 2px, transparent 2px);
-          background-size: 10px 10px;
+          &::before,
+          &::after {
+            content: "";
+            flex: 1;
+            block-size: 10px;
+            background-image: radial-gradient(circle, var(--s-color-halftone) 2px, transparent 2px);
+            background-size: 10px 10px;
+          }
         }
 
         .log-chapter {
@@ -180,6 +405,7 @@
           list-style: none;
           font-family: var(--s-font-code);
           font-size: 0.875rem;
+          font-weight: 700;
         }
 
         .log-chapter__footer {
@@ -234,18 +460,18 @@
           font-weight: 500;
           line-height: 1.35;
           color: var(--s-color-text-primary);
-        }
 
-        .flight-quote footer {
-          margin-block-start: var(--s-space-normal);
-          font-family: var(--s-font-script);
-          font-size: 1.375rem;
-          font-style: normal;
-          color: var(--s-color-brand-primary);
+          & footer {
+            margin-block-start: var(--s-space-normal);
+            font-family: var(--s-font-script);
+            font-size: 1.375rem;
+            font-style: normal;
+            color: var(--s-color-brand-primary);
+          }
         }
 
         .flight-colophon {
-          margin-block-start: var(--s-space-section);
+          margin-block: var(--s-space-section) var(--s-space-spacious);
           padding: var(--s-space-comfortable);
           border: 2px dashed var(--s-color-border-ink);
           border-radius: var(--s-radius-scoop);
@@ -261,16 +487,14 @@
     </style>
   </head>
   <body data-screen="03 · Transatlantic Log">
-    <div class="flight-progress" aria-hidden="true"></div>
-
     <main class="app-shell">
       <header id="page-hero" class="log-hero">
         <div class="hero-meta-row">
           <span class="grommet-tag lab-03-badge"><span class="grommet-tag__hole" aria-hidden="true"></span>03</span>
           <span class="lab-stamp lab-03-stamp">3,660 mi</span>
         </div>
-        <h1 class="vt-lab-title lab-03-title">Transatlantic Flight Log</h1>
         <p class="script-kicker">Flight AD-58 · Brussels → New York · 3,660 mi</p>
+        <h1 class="vt-lab-title lab-03-title">Transatlantic Flight Log</h1>
         <p class="log-hero__lead page-lead">
           Follow Flight AD-58 from Runway 25R through croissant service at 32,000 ft, golden hour, and touchdown at
           Idlewild.
@@ -278,147 +502,193 @@
       </header>
 
       <div class="page-content">
-        <figure class="cabin-porthole">
-          <img
-            src="../shared/art/cloud-cruise-jet.png"
-            alt="Vintage 1958 silver jet airliner cruising smoothly through a sunlit cerulean sky"
-          />
-          <figcaption>Cabin Window 12A · Cruising Altitude 32,000 ft</figcaption>
-        </figure>
+        <!-- Sticky Riveted 1958 Cabin Porthole -->
+        <section class="porthole-stage" aria-label="Cabin porthole flight horizon">
+          <div class="porthole-bezel">
+            <span class="rivet rivet--tl" aria-hidden="true"></span>
+            <span class="rivet rivet--tr" aria-hidden="true"></span>
+            <span class="rivet rivet--bl" aria-hidden="true"></span>
+            <span class="rivet rivet--br" aria-hidden="true"></span>
 
-      <section class="telemetry-grid" aria-label="Flight summary">
-        <div class="telemetry-tile">
-          <span class="telemetry-tile__value">3,660 mi</span>
-          <span class="telemetry-tile__label">Great-circle transatlantic crossing</span>
-        </div>
-        <div class="telemetry-tile">
-          <span class="telemetry-tile__value">32,000 ft</span>
-          <span class="telemetry-tile__label">Smooth cruising altitude above weather</span>
-        </div>
-        <div class="telemetry-tile">
-          <span class="telemetry-tile__value">7h 45m</span>
-          <span class="telemetry-tile__label">Brussels National to New York Idlewild</span>
-        </div>
-      </section>
+            <div class="porthole-window">
+              <div class="route-bar" aria-hidden="true">
+                <span class="route-code">BRU</span>
+                <div class="route-track">
+                  <div class="route-rail"></div>
+                  <div class="flight-progress"></div>
+                  <span class="route-plane">✈</span>
+                </div>
+                <span class="route-code">IDL</span>
+              </div>
 
-      <div class="cloud-divider" aria-hidden="true">✦ 09:40 · Departure ✦</div>
+              <div class="sky-banner">
+                <div class="halftone-sky" aria-hidden="true"></div>
+                <div class="golden-hour-layer" aria-hidden="true"></div>
 
-      <article class="log-chapter">
-        <p class="log-chapter__script">Chapter One · 09:40 CET</p>
-        <h2>Runway 25R · Wheels Up</h2>
-        <p>
-          Four gleaming turbojets spool up into a confident hum as Brussels National slips past the rounded cabin
-          portholes. Morning rain beads diagonally across the glass before vanishing into bright silver mist.
-        </p>
-        <p>
-          Row 12 settles back into deep cerulean wool seats as the landing gear tucks away with a crisp mechanical chime
-          and the nose climbs steadily toward the North Sea.
-        </p>
-        <div class="log-chapter__footer">
-          <span class="log-chapter__altitude">Altitude: 4,200 ft · Heading 285° West</span>
-        </div>
-      </article>
+                <div class="cloud-layer-back" aria-hidden="true">
+                  <span class="cloud cloud--a"></span>
+                  <span class="cloud cloud--b"></span>
+                  <span class="cloud cloud--c"></span>
+                </div>
 
-      <div class="cloud-divider" aria-hidden="true">✦ 18,000 ft · Climb ✦</div>
+                <div class="cloud-layer-front" aria-hidden="true">
+                  <span class="cloud cloud--d"></span>
+                  <span class="cloud cloud--e"></span>
+                </div>
 
-      <article class="log-chapter">
-        <p class="log-chapter__script">Chapter Two · 10:05 CET</p>
-        <h2>Above the Clouds · 18,000 ft</h2>
-        <p>
-          Suddenly the grey Belgian overcast breaks open into a luminous amphitheater of sunlit clouds. The wingtips
-          flash warm brass in crisp morning light while the seatbelt chime rings softly off.
-        </p>
-        <p>
-          Passengers click on brass reading lamps, unfold crisp morning broadsheets, and watch the English Channel gleam
-          between drifting cloud ribbons far below.
-        </p>
-        <div class="log-chapter__footer">
-          <span class="log-chapter__altitude">Altitude: 18,000 ft · Airspeed: 440 kt</span>
-        </div>
-      </article>
+                <div class="horizon-row" aria-hidden="true">
+                  <span class="horizon-tag">Rwy 25R · BRU</span>
+                  <span class="horizon-dash"></span>
+                  <span class="horizon-tag">32,000 ft · Atlantic</span>
+                  <span class="horizon-dash"></span>
+                  <span class="horizon-tag">Rwy 31R · IDL</span>
+                </div>
 
-      <div class="cloud-divider" aria-hidden="true">✦ 32,000 ft · Clipper Galley ✦</div>
+                <div class="jet-craft">
+                  <img
+                    src="../shared/art/cloud-cruise-jet.png"
+                    alt="Vintage 1958 Aero Dispatch silver jetliner departing Runway 25R"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
 
-      <article class="log-chapter log-chapter--menu">
-        <p class="log-chapter__script">Chapter Three · 11:15 CET · Inflight Menu</p>
-        <h2>Coffee &amp; Croissant Service · 32,000 ft</h2>
-        <p>
-          Stewards roll a polished mahogany cart down the aisle bearing warm flaky croissants, chilled butter curls, and
-          freshly pulled espresso poured into porcelain cups stamped with the navy Aero Dispatch crest.
-        </p>
-        <ul class="menu-list">
-          <li>✦ Café Espresso · Freshly Pulled in Galley B</li>
-          <li>✦ Warm Brussels Croissants &amp; Normandy Butter</li>
-          <li>✦ Chilled Blood Orange Juice · Crystal Tumbler</li>
-        </ul>
-        <p>
-          At thirty-two thousand feet above Shannon, the air is glassy smooth — not a single ripple disturbs the crema
-          on your saucer as the Irish coast fades behind the starboard wing.
-        </p>
-        <div class="log-chapter__footer">
-          <span class="log-chapter__altitude">Altitude: 32,000 ft · Galley Service Active</span>
-        </div>
-      </article>
+        <section class="telemetry-grid" aria-label="Flight summary">
+          <div class="telemetry-tile">
+            <span class="telemetry-tile__value">3,660 mi</span>
+            <span class="telemetry-tile__label">Great-circle transatlantic crossing</span>
+          </div>
+          <div class="telemetry-tile">
+            <span class="telemetry-tile__value">32,000 ft</span>
+            <span class="telemetry-tile__label">Smooth cruising altitude above weather</span>
+          </div>
+          <div class="telemetry-tile">
+            <span class="telemetry-tile__value">7h 45m</span>
+            <span class="telemetry-tile__label">Brussels National to New York Idlewild</span>
+          </div>
+        </section>
 
-      <blockquote class="flight-quote">
-        “Halfway across the Atlantic, with warm espresso at your elbow and endless sky outside, six hours feels like a
-        weekend holiday.”
-        <footer>Captain H. Vermeer · Aero Dispatch Logbook, 1958</footer>
-      </blockquote>
+        <div class="cloud-divider" aria-hidden="true">✦ 09:40 · Departure ✦</div>
 
-      <div class="cloud-divider" aria-hidden="true">✦ Mid-Atlantic · Golden Hour ✦</div>
+        <article class="log-chapter">
+          <p class="log-chapter__script">Chapter One · 09:40 CET</p>
+          <h2>Runway 25R · Wheels Up</h2>
+          <p>
+            Brakes release at Brussels Melsbroek as four gleaming engines spool into a confident hum. Morning rain beads
+            diagonally across the rounded cabin portholes before vanishing into bright silver mist.
+          </p>
+          <p>
+            Row 12 settles back into deep cerulean wool seats as the landing gear tucks away with a crisp mechanical
+            chime and the Belgian countryside tilts cleanly beneath the silver wingtips.
+          </p>
+          <div class="log-chapter__footer">
+            <span class="log-chapter__altitude">Altitude: 4,200 ft · Heading 285° West</span>
+          </div>
+        </article>
 
-      <article class="log-chapter">
-        <p class="log-chapter__script">Chapter Four · 14:30 UTC</p>
-        <h2>Golden Hour Over the Atlantic</h2>
-        <p>
-          Chasing the sun westward stretches afternoon light into a slow, amber spectacle. The Stratocruiser lounge fills
-          with quiet conversation, fountain pens scratching postcards, and soft jazz drifting from the bulkhead speaker.
-        </p>
-        <p>
-          Far beneath the wing, the Atlantic shimmers like hammered brass — a reminder that crossing an ocean used to
-          take five days by steamer and now takes a single sunlit afternoon.
-        </p>
-        <div class="log-chapter__footer">
-          <span class="log-chapter__altitude">Altitude: 34,000 ft · Tailwind: +35 kt</span>
-        </div>
-      </article>
+        <div class="cloud-divider" aria-hidden="true">✦ 18,000 ft · Climb ✦</div>
 
-      <div class="cloud-divider" aria-hidden="true">✦ Approach · Long Island ✦</div>
+        <article class="log-chapter">
+          <p class="log-chapter__script">Chapter Two · 10:05 CET</p>
+          <h2>Above the Clouds · 18,000 ft</h2>
+          <p>
+            Punching straight through North Sea overcast into bright 1958 sunshine, the horizon opens into an endless
+            amphitheater of alabaster clouds. Wingtips flash warm brass while the seatbelt chime rings softly off.
+          </p>
+          <p>
+            Passengers click on reading lamps, unfold crisp morning broadsheets from Brussels, and watch the English
+            Channel gleam between drifting cloud ribbons far below.
+          </p>
+          <div class="log-chapter__footer">
+            <span class="log-chapter__altitude">Altitude: 18,000 ft · Airspeed: 295 kt</span>
+          </div>
+        </article>
 
-      <article class="log-chapter">
-        <p class="log-chapter__script">Chapter Five · 11:55 EST</p>
-        <h2>Descent Into Idlewild</h2>
-        <p>
-          The cabin crew collects porcelain demitasse cups as the engines ease back for a gentle descent over Cape Cod
-          and Long Island Sound. Tiny sailboats trace white stitches across the bay.
-        </p>
-        <p>
-          Through the starboard windows, Manhattan’s skyline rises like an Art Deco lithograph on the horizon while
-          flaps extend smoothly toward Jamaica Bay.
-        </p>
-        <div class="log-chapter__footer">
-          <span class="log-chapter__altitude">Altitude: 3,800 ft · Approach Vector 31R</span>
-        </div>
-      </article>
+        <div class="cloud-divider" aria-hidden="true">✦ 32,000 ft · Clipper Galley ✦</div>
 
-      <div class="cloud-divider" aria-hidden="true">✦ 12:25 EST · Arrival ✦</div>
+        <article class="log-chapter log-chapter--menu">
+          <p class="log-chapter__script">Chapter Three · 11:15 CET · Inflight Galley Menu</p>
+          <h2>Coffee &amp; Croissant Service · 32,000 ft</h2>
+          <p>
+            Stewards roll a polished mahogany cart down the aisle bearing porcelain cups, warm flaky croissants, chilled
+            butter curls, and complimentary Belgian pralines pressed for every transatlantic crossing.
+          </p>
+          <ul class="menu-list">
+            <li>✦ Café Espresso · Freshly Pressurized on the Mezzanine Deck</li>
+            <li>✦ Warm Brussels Croissants &amp; Chilled Normandy Butter</li>
+            <li>✦ Belgian Pralines · Complimentary with Transatlantic Service</li>
+          </ul>
+          <p>
+            At thirty-two thousand feet above Shannon, the air is glassy smooth — not a single ripple disturbs the crema
+            on your saucer as the Irish coast fades behind the starboard wing.
+          </p>
+          <div class="log-chapter__footer">
+            <span class="log-chapter__altitude">Altitude: 32,000 ft · Galley Service Active</span>
+          </div>
+        </article>
 
-      <article class="log-chapter">
-        <p class="log-chapter__script">Chapter Six · 12:25 EST</p>
-        <h2>Touchdown · Passport Stamped</h2>
-        <p>
-          A feather-soft kiss of rubber on Idlewild tarmac draws polite applause from Row 12. You step down the sunlit
-          airstair to crisp New York air, carry-on hatbox in hand, five hours ahead of your watch in Brussels.
-        </p>
-        <p>
-          A crisp vermilion ink stamp lands in your passport. Welcome to New York — thank you for flying Aero Dispatch.
-        </p>
-        <div class="log-chapter__footer">
-          <span class="log-chapter__altitude">Docked · Idlewild International Arrival Hall</span>
-          <span class="passport-stamp"><span>ADMITTED · IDLEWILD</span><span>OCT 1958 · AD-58</span></span>
-        </div>
-      </article>
+        <blockquote class="flight-quote">
+          “Halfway across the Atlantic, with warm espresso and Belgian pralines at your elbow and endless sky outside,
+          seven hours feels like a weekend holiday.”
+          <footer>Captain H. Vermeer · Aero Dispatch Logbook, 1958</footer>
+        </blockquote>
+
+        <div class="cloud-divider" aria-hidden="true">✦ Mid-Atlantic · Golden Hour ✦</div>
+
+        <article class="log-chapter">
+          <p class="log-chapter__script">Chapter Four · 14:30 UTC</p>
+          <h2>Golden Hour Over the Atlantic</h2>
+          <p>
+            Chasing the sun westward stretches afternoon light into a slow, amber spectacle. Warm golden-coral light
+            paints the polished aluminum wings while the sky deepens from Pan Am cerulean toward vermilion sunset.
+          </p>
+          <p>
+            The Stratocruiser lounge fills with quiet conversation, fountain pens scratching postcards, and soft jazz
+            drifting from the bulkhead speaker above a shimmering Atlantic horizon.
+          </p>
+          <div class="log-chapter__footer">
+            <span class="log-chapter__altitude">Altitude: 31,500 ft · Tailwind: +35 kt</span>
+          </div>
+        </article>
+
+        <div class="cloud-divider" aria-hidden="true">✦ Approach · Long Island ✦</div>
+
+        <article class="log-chapter">
+          <p class="log-chapter__script">Chapter Five · 11:55 EST</p>
+          <h2>Descent Into Idlewild</h2>
+          <p>
+            The cabin crew collects porcelain demitasse cups as the engines ease back for a gentle descent over Cape Cod
+            and Long Island Sound. Tiny sailboats trace crisp white stitches across the bay.
+          </p>
+          <p>
+            Through the starboard portholes, Manhattan’s skyline rises like an Art Deco lithograph on the horizon while
+            flaps extend smoothly toward Runway 31R at Jamaica Bay.
+          </p>
+          <div class="log-chapter__footer">
+            <span class="log-chapter__altitude">Altitude: 3,800 ft · Approach Vector 31R</span>
+          </div>
+        </article>
+
+        <div class="cloud-divider" aria-hidden="true">✦ 12:25 EST · Arrival ✦</div>
+
+        <article class="log-chapter">
+          <p class="log-chapter__script">Chapter Six · 12:25 EST</p>
+          <h2>Touchdown Idlewild · Passport Stamped</h2>
+          <p>
+            A feather-soft rollout onto Runway 31R draws polite applause from Row 12. You step down the sunlit airstair
+            into crisp New York air, carry-on hatbox in hand, five hours ahead of your watch in Brussels.
+          </p>
+          <p>
+            A crisp vermilion ink stamp lands cleanly in your passport. Welcome to New York — thank you for flying Aero
+            Dispatch.
+          </p>
+          <div class="log-chapter__footer">
+            <span class="log-chapter__altitude">Docked · Idlewild International Arrival Hall</span>
+            <span class="passport-stamp"><span>ADMITTED · IDLEWILD</span><span>OCT 1958 · AD-58</span></span>
+          </div>
+        </article>
 
         <footer class="flight-colophon">
           <p>✦ Flight AD-58 Log Complete · Brussels National → New York Idlewild · 3,660 Miles Flown ✦</p>

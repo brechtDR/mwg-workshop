@@ -149,11 +149,16 @@
     --s-color-border-strong: light-dark(var(--p-color-navy-900), var(--p-color-ivory-50));
     --s-color-backdrop: light-dark(oklch(18% 0.036 248 / 0.28), oklch(8% 0.02 248 / 0.72));
 
-    /* Ben-Day halftone & sky washes */
+    /* Ben-Day halftone, sunlit sky, golden-hour sunset & cloud tokens */
     --s-color-halftone: light-dark(oklch(46% 0.16 245 / 0.14), oklch(72% 0.15 235 / 0.16));
     --s-color-halftone-warm: light-dark(oklch(76% 0.15 82 / 0.22), oklch(83% 0.14 82 / 0.14));
     --s-color-sky-top: light-dark(oklch(55% 0.14 242), oklch(22% 0.04 248));
     --s-color-sky-bottom: light-dark(oklch(82% 0.07 230), oklch(30% 0.05 245));
+    --s-color-golden-top: light-dark(oklch(53% 0.21 28 / 0.34), oklch(70% 0.18 28 / 0.26));
+    --s-color-golden-mid: light-dark(oklch(76% 0.15 82 / 0.44), oklch(83% 0.14 82 / 0.24));
+    --s-color-cloud: light-dark(oklch(98.2% 0.012 85 / 0.94), oklch(95.5% 0.015 85 / 0.22));
+    --s-color-cloud-shadow: light-dark(oklch(18% 0.036 248 / 0.18), oklch(6% 0.02 248 / 0.42));
+    --s-color-jet-shadow: light-dark(oklch(18% 0.036 248 / 0.24), oklch(5% 0.02 248 / 0.52));
 
     /* Hard 1950s Offset-Litho Print Shadows (mode-aware solid ink color) */
     --s-shadow-color-sm: light-dark(oklch(18% 0.036 248 / 0.9), oklch(6% 0.02 248 / 0.95));

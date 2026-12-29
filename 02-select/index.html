@@ -18,6 +18,10 @@
     <script type="module" src="../shared/workshop-bar.js" blocking="render"></script>
     <style>
       @layer pages.route-desk {
+        .app-shell {
+          max-inline-size: 66rem;
+        }
+
         .lab-02-badge { view-transition-name: lab-02-badge; }
         .lab-02-stamp { view-transition-name: lab-02-stamp; }
         .lab-02-title { view-transition-name: lab-02-title; }
@@ -25,24 +29,37 @@
 
       @layer organisms.route-desk {
         .desk-header {
-          margin-block-end: var(--s-space-comfortable);
+          margin-block-end: var(--s-space-spacious);
         }
 
         .desk-header h1 {
-          margin-block: 0 var(--s-space-subtle);
+          margin-block: 0 var(--s-space-compact);
         }
 
         .desk-header .page-lead {
           margin: 0;
+          max-inline-size: 54ch;
           color: var(--s-color-text-secondary);
         }
 
-        .luggage-tag {
-          position: relative;
+        .desk-grid {
           display: grid;
-          grid-template-columns: 3.5rem minmax(0, 1fr);
+          grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+          gap: var(--s-space-spacious);
+          align-items: stretch;
+        }
+
+        @media (max-width: 52rem) {
+          .desk-grid {
+            grid-template-columns: 1fr;
+          }
+        }
+
+        .booking-desk {
+          display: flex;
+          flex-direction: column;
+          justify-content: space-between;
           gap: var(--s-space-comfortable);
-          align-items: center;
           padding: var(--s-space-spacious);
           border: 2px solid var(--s-color-border-ink);
           border-radius: var(--s-radius-bevel);
@@ -51,51 +68,233 @@
           box-shadow: var(--s-shadow-md);
         }
 
-        .luggage-tag__grommet {
+        .booking-desk__script {
+          margin: 0;
+          font-family: var(--s-font-script);
+          font-size: 1.5rem;
+          font-weight: 400;
+          color: var(--s-color-brand-accent);
+        }
+
+        .booking-desk__title {
+          margin-block: var(--s-space-subtle) 0;
+          font-size: 1.65rem;
+        }
+
+        .desk-hint {
+          display: flex;
+          flex-wrap: wrap;
+          align-items: center;
+          gap: var(--s-space-tight);
+          padding-block: var(--s-space-tight);
+          padding-inline: var(--s-space-normal);
+          border: 2px dashed var(--s-color-border-subtle);
+          border-radius: var(--s-radius-scoop);
+          corner-shape: scoop;
+          background-color: var(--s-color-surface);
+          font-size: 0.875rem;
+          color: var(--s-color-text-secondary);
+        }
+
+        .desk-hint__keys {
+          font-family: var(--s-font-code);
+          font-weight: 700;
+          color: var(--s-color-text-primary);
+        }
+
+        .luggage-wrap {
+          position: relative;
+          display: flex;
+          align-items: stretch;
+          padding-inline-start: var(--s-space-tight);
+        }
+
+        .luggage-cord {
+          position: absolute;
+          inset-inline-start: -0.35rem;
+          inset-block-start: 50%;
+          inline-size: 2rem;
+          block-size: 0.75rem;
+          translate: 0 -50%;
+          border: 3px solid var(--s-color-brand-accent);
+          border-radius: var(--s-radius-full);
+          pointer-events: none;
+          z-index: 2;
+        }
+
+        .luggage-tag {
+          inline-size: 100%;
+          border: 2px solid var(--s-color-border-ink);
+          border-radius: var(--s-radius-bevel);
+          corner-shape: bevel;
+          background-color: var(--s-color-surface-elevated);
+          box-shadow: var(--s-shadow-md);
+          overflow: hidden;
+        }
+
+        /* Pure-CSS :has() route preview switching — ZERO JavaScript! */
+        .tag-route {
+          display: none;
+          grid-template-columns: 3.5rem minmax(0, 1fr);
+          min-block-size: 100%;
+        }
+
+        .desk-grid:has(#route-select option[value="paris"]:checked) .tag-route[data-route="paris"],
+        .desk-grid:has(#route-select option[value="newyork"]:checked) .tag-route[data-route="newyork"],
+        .desk-grid:has(#route-select option[value="tokyo"]:checked) .tag-route[data-route="tokyo"],
+        .desk-grid:has(#route-select option[value="rome"]:checked) .tag-route[data-route="rome"] {
+          display: grid;
+        }
+
+        .tag-rail {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          gap: var(--s-space-normal);
+          padding-block: var(--s-space-normal);
+          background-color: var(--s-color-surface-manila);
+          border-inline-end: 2px dashed var(--s-color-border-ink);
+        }
+
+        .tag-grommet {
           display: grid;
           place-items: center;
-          inline-size: 2.75rem;
-          block-size: 2.75rem;
+          inline-size: 1.75rem;
+          block-size: 1.75rem;
           border: 4px solid var(--s-color-brand-highlight);
           outline: 2px solid var(--s-color-border-ink);
           border-radius: var(--s-radius-full);
           background-color: var(--s-color-surface);
         }
 
-        .luggage-tag__grommet-hole {
-          inline-size: 1rem;
-          block-size: 1rem;
+        .tag-grommet__hole {
+          inline-size: 0.625rem;
+          block-size: 0.625rem;
           border: 2px solid var(--s-color-border-ink);
           border-radius: var(--s-radius-full);
           background-color: var(--s-color-surface);
         }
 
-        .luggage-tag__meta {
+        .tag-rail__code {
+          font-family: var(--s-font-code);
+          font-size: 0.875rem;
+          font-weight: 700;
+          writing-mode: vertical-rl;
+          rotate: 180deg;
+          color: var(--s-color-text-primary);
+        }
+
+        .tag-body {
           display: flex;
-          flex-wrap: wrap;
-          align-items: center;
+          flex-direction: column;
           justify-content: space-between;
           gap: var(--s-space-normal);
-          margin-block-start: var(--s-space-comfortable);
-          padding-block-start: var(--s-space-normal);
-          border-block-start: 2px dashed var(--s-color-border-ink);
+          padding: var(--s-space-comfortable);
+        }
+
+        .tag-body__top {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: var(--s-space-compact);
+        }
+
+        .tag-body__serial {
           font-family: var(--s-font-code);
           font-size: 0.8125rem;
           font-weight: 700;
           color: var(--s-color-text-secondary);
         }
 
-        .luggage-tag__script {
+        .tag-body__stamp {
+          padding-block: var(--s-space-subtle);
+          padding-inline: var(--s-space-compact);
+          border: 2px solid var(--s-color-brand-primary);
+          border-radius: var(--s-radius-sm);
+          font-family: var(--s-font-code);
+          font-size: 0.75rem;
+          font-weight: 700;
+          color: var(--s-color-brand-primary);
+          rotate: -2.5deg;
+        }
+
+        .tag-hero {
+          display: grid;
+          grid-template-columns: 7.5rem minmax(0, 1fr);
+          align-items: center;
+          gap: var(--s-space-normal);
+        }
+
+        .tag-poster {
+          margin: 0;
+          inline-size: 7.5rem;
+          block-size: 6.25rem;
+          overflow: hidden;
+          border: 2px solid var(--s-color-border-ink);
+          border-radius: var(--s-radius-squircle);
+          corner-shape: squircle;
+          box-shadow: var(--s-shadow-sm);
+          background-color: var(--s-color-surface-container);
+        }
+
+        .tag-poster img {
+          inline-size: 100%;
+          block-size: 100%;
+          object-fit: cover;
+        }
+
+        .tag-route-code {
+          font-family: var(--s-font-code);
+          font-size: 0.875rem;
+          font-weight: 700;
+          color: var(--s-color-brand-accent);
+        }
+
+        .tag-city {
+          margin-block: var(--s-space-subtle) 0;
           font-family: var(--s-font-script);
-          font-size: 1.375rem;
+          font-size: 2.25rem;
           font-weight: 400;
+          line-height: 1.05;
+          color: var(--s-color-text-primary);
+        }
+
+        .tag-airport {
+          margin: 0;
+          font-size: 0.9375rem;
+          font-weight: 500;
+          color: var(--s-color-text-secondary);
+        }
+
+        .tag-fare {
+          font-family: var(--s-font-code);
+          font-weight: 700;
           color: var(--s-color-brand-primary);
         }
 
-        @media (max-width: 36rem) {
-          .luggage-tag {
-            grid-template-columns: 1fr;
-          }
+        .tag-facts {
+          display: grid;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: var(--s-space-tight) var(--s-space-normal);
+          margin: 0;
+          padding-block-start: var(--s-space-normal);
+          border-block-start: 2px dashed var(--s-color-border-subtle);
+        }
+
+        .tag-facts dt {
+          font-size: 0.75rem;
+          font-weight: 500;
+          color: var(--s-color-text-secondary);
+        }
+
+        .tag-facts dd {
+          margin-inline: 0;
+          margin-block: var(--s-space-subtle) 0;
+          font-family: var(--s-font-code);
+          font-size: 0.875rem;
+          font-weight: 700;
+          color: var(--s-color-text-primary);
         }
       }
 
@@ -103,24 +302,18 @@
         .route-field {
           display: grid;
           gap: var(--s-space-compact);
-          max-inline-size: 32rem;
         }
 
         .route-field__label {
           font-family: var(--s-font-code);
           font-weight: 700;
           font-size: 0.875rem;
-        }
-
-        .route-field__hint {
-          margin: 0;
           color: var(--s-color-text-secondary);
-          font-size: 0.875rem;
         }
 
         .route-thumb {
-          inline-size: 2.75rem;
-          block-size: 3.25rem;
+          inline-size: 3rem;
+          block-size: 2.35rem;
           object-fit: cover;
           border: 2px solid var(--s-color-border-ink);
           border-radius: var(--s-radius-squircle);
@@ -137,8 +330,8 @@
           <span class="grommet-tag lab-02-badge"><span class="grommet-tag__hole" aria-hidden="true"></span>02</span>
           <span class="lab-stamp lab-02-stamp">Route Desk</span>
         </div>
-        <h1 class="vt-lab-title lab-02-title">Destination &amp; Cabin Picker</h1>
         <p class="script-kicker">1958 Travel Agent Route Desk</p>
+        <h1 class="vt-lab-title lab-02-title">Destination &amp; Cabin Picker</h1>
         <p class="page-lead">
           Select your next international route — Paris, New York, Tokyo, or Rome — with framed poster thumbnails and
           cabin perks.
@@ -146,53 +339,223 @@
       </header>
 
       <div class="page-content">
-        <section class="luggage-tag" aria-labelledby="route-label">
-        <div class="luggage-tag__grommet" aria-hidden="true">
-          <span class="luggage-tag__grommet-hole"></span>
-        </div>
+        <div class="desk-grid">
+          <section class="booking-desk" aria-labelledby="booking-desk-heading">
+            <div>
+              <p class="booking-desk__script">Brussels Departure Desk</p>
+              <h2 id="booking-desk-heading" class="booking-desk__title">Choose Route &amp; Cabin</h2>
+            </div>
 
-        <div class="luggage-tag__content">
-          <form class="route-field">
-            <label id="route-label" class="route-field__label" for="route-select">International Clipper Route</label>
-            <select id="route-select" name="route">
-              <option value="paris" selected>
-                <img class="route-thumb" src="../shared/art/dest-paris.png" alt="" aria-hidden="true" />
-                <span class="option-copy">
-                  <strong class="option-title">Paris · Orly (1h 10m)</strong>
-                  <span class="option-desc">Champagne Clipper · Window Seat</span>
-                </span>
-              </option>
-              <option value="newyork">
-                <img class="route-thumb" src="../shared/art/dest-newyork.png" alt="" aria-hidden="true" />
-                <span class="option-copy">
-                  <strong class="option-title">New York · Idlewild (7h 45m)</strong>
-                  <span class="option-desc">Stratocruiser Lounge · Espresso Bar</span>
-                </span>
-              </option>
-              <option value="tokyo">
-                <img class="route-thumb" src="../shared/art/dest-tokyo.png" alt="" aria-hidden="true" />
-                <span class="option-copy">
-                  <strong class="option-title">Tokyo · Haneda (13h 20m)</strong>
-                  <span class="option-desc">Sleeper Berth · Transpolar</span>
-                </span>
-              </option>
-              <option value="rome">
-                <img class="route-thumb" src="../shared/art/dest-rome.png" alt="" aria-hidden="true" />
-                <span class="option-copy">
-                  <strong class="option-title">Rome · Ciampino (2h 15m)</strong>
-                  <span class="option-desc">Mediterranean Express · Terrace Menu</span>
-                </span>
-              </option>
-            </select>
-            <p class="route-field__hint">Daily departures from Brussels National · Flexible ticketing included.</p>
-          </form>
+            <form class="route-field">
+              <label class="route-field__label" for="route-select">Departure from Brussels (BRU)</label>
+              <select id="route-select" name="route">
+                <option value="paris">
+                  <img class="route-thumb" src="../shared/art/dest-paris.png" alt="" aria-hidden="true" />
+                  <span class="option-copy">
+                    <strong class="option-title">Paris · Orly (1h 15m)</strong>
+                    <span class="option-desc">Champagne Clipper · Window Seat</span>
+                  </span>
+                </option>
+                <option value="newyork" selected>
+                  <img class="route-thumb" src="../shared/art/dest-newyork.png" alt="" aria-hidden="true" />
+                  <span class="option-copy">
+                    <strong class="option-title">New York · Idlewild (7h 40m)</strong>
+                    <span class="option-desc">Stratocruiser Lounge · Espresso Bar</span>
+                  </span>
+                </option>
+                <option value="tokyo">
+                  <img class="route-thumb" src="../shared/art/dest-tokyo.png" alt="" aria-hidden="true" />
+                  <span class="option-copy">
+                    <strong class="option-title">Tokyo · Haneda (14h 20m)</strong>
+                    <span class="option-desc">Sleeper Berth · Transpolar</span>
+                  </span>
+                </option>
+                <option value="rome">
+                  <img class="route-thumb" src="../shared/art/dest-rome.png" alt="" aria-hidden="true" />
+                  <span class="option-copy">
+                    <strong class="option-title">Rome · Ciampino (2h 10m)</strong>
+                    <span class="option-desc">Espresso Bar · Mediterranean Express</span>
+                  </span>
+                </option>
+              </select>
+            </form>
 
-          <div class="luggage-tag__meta">
-            <span class="luggage-tag__script">First Class Air Mail</span>
-            <span>Next Jet: AD-58 · 09:40</span>
-          </div>
+            <p class="desk-hint">
+              <span class="desk-hint__keys">Brussels National · Daily Clipper Service</span>
+              <span>Switch routes to watch the die-cut Luggage Tag update live — zero JavaScript required.</span>
+            </p>
+          </section>
+
+          <aside class="luggage-wrap" aria-label="Selected route die-cut luggage claim tag">
+            <span class="luggage-cord" aria-hidden="true"></span>
+
+            <div class="luggage-tag">
+              <article class="tag-route" data-route="paris">
+                <div class="tag-rail" aria-hidden="true">
+                  <span class="tag-grommet"><span class="tag-grommet__hole"></span></span>
+                  <span class="tag-rail__code">ORY</span>
+                </div>
+                <div class="tag-body">
+                  <div class="tag-body__top">
+                    <span class="tag-body__serial">Claim Tag · AD-12</span>
+                    <span class="tag-body__stamp">Checked</span>
+                  </div>
+                  <div class="tag-hero">
+                    <figure class="tag-poster">
+                      <img src="../shared/art/dest-paris.png" alt="Paris 1958 travel poster" />
+                    </figure>
+                    <div>
+                      <span class="tag-route-code">BRU ✈ ORY</span>
+                      <p class="tag-city">Paris</p>
+                      <p class="tag-airport">Orly · <span class="tag-fare">$88</span></p>
+                    </div>
+                  </div>
+                  <dl class="tag-facts">
+                    <div>
+                      <dt>Duration</dt>
+                      <dd>1h 15m</dd>
+                    </div>
+                    <div>
+                      <dt>Cabin Perk</dt>
+                      <dd>Champagne Clipper</dd>
+                    </div>
+                    <div>
+                      <dt>Aircraft</dt>
+                      <dd>Caravelle SE-210</dd>
+                    </div>
+                    <div>
+                      <dt>Gate</dt>
+                      <dd>Gate A2</dd>
+                    </div>
+                  </dl>
+                </div>
+              </article>
+
+              <article class="tag-route" data-route="newyork">
+                <div class="tag-rail" aria-hidden="true">
+                  <span class="tag-grommet"><span class="tag-grommet__hole"></span></span>
+                  <span class="tag-rail__code">IDL</span>
+                </div>
+                <div class="tag-body">
+                  <div class="tag-body__top">
+                    <span class="tag-body__serial">Claim Tag · AD-58</span>
+                    <span class="tag-body__stamp">Checked</span>
+                  </div>
+                  <div class="tag-hero">
+                    <figure class="tag-poster">
+                      <img src="../shared/art/dest-newyork.png" alt="New York 1958 travel poster" />
+                    </figure>
+                    <div>
+                      <span class="tag-route-code">BRU ✈ IDL</span>
+                      <p class="tag-city">New York</p>
+                      <p class="tag-airport">Idlewild · <span class="tag-fare">$410</span></p>
+                    </div>
+                  </div>
+                  <dl class="tag-facts">
+                    <div>
+                      <dt>Duration</dt>
+                      <dd>7h 40m</dd>
+                    </div>
+                    <div>
+                      <dt>Cabin Perk</dt>
+                      <dd>Stratocruiser Lounge</dd>
+                    </div>
+                    <div>
+                      <dt>Aircraft</dt>
+                      <dd>L-1649A Starliner</dd>
+                    </div>
+                    <div>
+                      <dt>Gate</dt>
+                      <dd>Gate B4</dd>
+                    </div>
+                  </dl>
+                </div>
+              </article>
+
+              <article class="tag-route" data-route="tokyo">
+                <div class="tag-rail" aria-hidden="true">
+                  <span class="tag-grommet"><span class="tag-grommet__hole"></span></span>
+                  <span class="tag-rail__code">HND</span>
+                </div>
+                <div class="tag-body">
+                  <div class="tag-body__top">
+                    <span class="tag-body__serial">Claim Tag · AD-19</span>
+                    <span class="tag-body__stamp">Checked</span>
+                  </div>
+                  <div class="tag-hero">
+                    <figure class="tag-poster">
+                      <img src="../shared/art/dest-tokyo.png" alt="Tokyo 1958 travel poster" />
+                    </figure>
+                    <div>
+                      <span class="tag-route-code">BRU ✈ HND</span>
+                      <p class="tag-city">Tokyo</p>
+                      <p class="tag-airport">Haneda · <span class="tag-fare">$690</span></p>
+                    </div>
+                  </div>
+                  <dl class="tag-facts">
+                    <div>
+                      <dt>Duration</dt>
+                      <dd>14h 20m</dd>
+                    </div>
+                    <div>
+                      <dt>Cabin Perk</dt>
+                      <dd>Sleeper Berth</dd>
+                    </div>
+                    <div>
+                      <dt>Aircraft</dt>
+                      <dd>DC-7C Transpolar</dd>
+                    </div>
+                    <div>
+                      <dt>Gate</dt>
+                      <dd>Gate C7</dd>
+                    </div>
+                  </dl>
+                </div>
+              </article>
+
+              <article class="tag-route" data-route="rome">
+                <div class="tag-rail" aria-hidden="true">
+                  <span class="tag-grommet"><span class="tag-grommet__hole"></span></span>
+                  <span class="tag-rail__code">CIA</span>
+                </div>
+                <div class="tag-body">
+                  <div class="tag-body__top">
+                    <span class="tag-body__serial">Claim Tag · AD-42</span>
+                    <span class="tag-body__stamp">Checked</span>
+                  </div>
+                  <div class="tag-hero">
+                    <figure class="tag-poster">
+                      <img src="../shared/art/dest-rome.png" alt="Rome 1958 travel poster" />
+                    </figure>
+                    <div>
+                      <span class="tag-route-code">BRU ✈ CIA</span>
+                      <p class="tag-city">Rome</p>
+                      <p class="tag-airport">Ciampino · <span class="tag-fare">$124</span></p>
+                    </div>
+                  </div>
+                  <dl class="tag-facts">
+                    <div>
+                      <dt>Duration</dt>
+                      <dd>2h 10m</dd>
+                    </div>
+                    <div>
+                      <dt>Cabin Perk</dt>
+                      <dd>Espresso Bar</dd>
+                    </div>
+                    <div>
+                      <dt>Aircraft</dt>
+                      <dd>Viscount 800</dd>
+                    </div>
+                    <div>
+                      <dt>Gate</dt>
+                      <dd>Gate A6</dd>
+                    </div>
+                  </dl>
+                </div>
+              </article>
+            </div>
+          </aside>
         </div>
-        </section>
       </div>
     </main>
   </body>

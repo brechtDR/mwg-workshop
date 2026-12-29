@@ -30,11 +30,12 @@ npx -y modern-web-guidance@latest search "customizable select"
 
 ## How the Workshop Flows
 
-1. **Lab 01a (The Unguided Baseline):** `.agents/rules/platform-first.md` intentionally starts with `trigger: manual`. Build the Gate B4 boarding details card in `01-boarding-pass/` once *without* extra guidance to experience how agents typically solve floating UI by default.
-2. **Flip the Switch:** Run `npm run enable-mwg` (or change `trigger: manual` → `trigger: always_on` in `.agents/rules/platform-first.md`), then rebuild `01-boarding-pass/` with Modern Web Guidance enabled.
-3. **Labs 02–07 (Pure Forward Build Sprints):** From here on, no looking back — build the rest of **Aero Dispatch**, practice Antigravity power moves (`@` mentions, screenshots, `/verify-exercise`), and finish with the flagship booking page driven by our 1958 Airline Graphic Standards Manual (`DESIGN.md`).
-
-*(Presenters resetting for a fresh workshop can run `npm run disable-mwg` to return `platform-first.md` to `trigger: manual`.)*
+1. **Lab 01 (Boarding Pass Modernization):** `01-boarding-pass/` ships with a fragile legacy script (`getBoundingClientRect()` + `z-index: 99999`) trapped inside a scalloped ticket card. Inspect why it breaks, then rebuild it cleanly with Modern Web Guidance and native platform primitives.
+2. **Labs 02–06 (Pure Forward Build Sprints):** From here on, no looking back — build the rest of **Aero Dispatch** with zero-JS native patterns (`appearance: base-select`, `:has()`, scroll-driven animations, `@container style()`), and practice Antigravity power moves (`@` mentions, screenshots, `/verify-exercise`).
+3. **Lab 07 (Design Contract & Linting):** Rename `07-design-md/This_will_be_the_design_md_later.md` to root `DESIGN.md`, customize the 1958 Airline Graphic Standards Manual (or adapt from the shared library), and validate it with the `DESIGN.md` linter from [google-labs-code/design.md](https://github.com/google-labs-code/design.md):
+   ```bash
+   npx @google/design.md lint DESIGN.md
+   ```
 
 ---
 
@@ -42,11 +43,11 @@ npx -y modern-web-guidance@latest search "customizable select"
 
 | Folder | Phase | Screen | What You Build |
 | :--- | :--- | :--- | :--- |
-| **`01-boarding-pass`** | Baseline → Rebuild | Scalloped Boarding Pass (`AD-58`) | Expandable Gate B4 details panel that stays visible outside the ticket stub and closes cleanly |
-| **`02-select`** | Build Sprint 1 | Travel Agent Route Desk | Rich native `<select>` for Paris, New York, Tokyo, and Rome with porthole poster thumbnails and cabin perks |
-| **`03-scroll`** | Build Sprint 2 | Transatlantic Flight Log | Full 3,660-mile cabin porthole & scrollytelling crossing (`Brussels → New York`) with live flight progress bar and chapter reveals |
-| **`04-density`** | Build Sprint 3 | Solari Departure Board | Mechanical split-flap flight cards (`AD-58`, `AD-19`, `AD-42`) adapting to container width and Compact / Standard / Lounge views |
-| **`07-design-md`** | Capstone | Flagship Booking Page | Aero Dispatch homepage built strictly from `07-design-md/DESIGN.md` (1958 Graphic Standards Manual) |
+| **`01-boarding-pass`** | Baseline → Rebuild | Scalloped Boarding Pass (`AD-58`) | Replace the clipped legacy Gate B4 card script so the details panel stays visible outside the ticket stub and closes cleanly |
+| **`02-select`** | Build Sprint 1 | Travel Agent Booking Counter | Style the native `<select>` for Paris, New York, Tokyo, and Rome beside a live zero-JS `:has()` beveled Luggage Tag preview |
+| **`03-scroll`** | Build Sprint 2 | Transatlantic Flight Log | Connect the sticky riveted Cabin Porthole (`BRU ✈ IDL` progress bar, clouds, golden hour, and silver jetliner) + flight chapters to CSS scroll-driven animations |
+| **`04-density`** | Build Sprint 3 | Solari Departure Board | Wire pure-CSS `:has()` density radios (`Compact / Standard / Lounge`) to `@container style(--density)` Solari cards while locking Gate Podium to Compact |
+| **`07-design-md`** | Capstone | 1958 Airline Graphic Standards | Rename `This_will_be_the_design_md_later.md` → root `DESIGN.md`, customize tokens, and run `npx @google/design.md lint DESIGN.md` |
 | **`05-carousel`** | Stretch Lab | Travel Agency Poster Wall | Snappy, keyboard-accessible horizontal wall of six 1958 collector posters with postage-stamp medallions and synced indicators |
 | **`06-swipe`** | Stretch Lab | Pneumatic-Tube Crew Dispatches | Swipe-to-archive scalloped manila telegraph slips with angled "Filed" stamp, Undo toast, and keyboard Archive parity |
 
@@ -58,19 +59,19 @@ This repository models a clean customization stack you can bring straight back t
 
 | Layer | Location | Role |
 | :--- | :--- | :--- |
-| **Rules** | `.agents/rules/platform-first.md`<br>`.agents/rules/token-ladder.md` | Short, high-signal guardrails (`always_on` vs `manual` triggers) + explicit Browser Support Policy |
+| **Rules** | `.agents/rules/platform-first.md`<br>`.agents/rules/token-ladder.md` | Always-on platform-first & token guardrails (`trigger: always_on`) + explicit Browser Support Policy |
 | **Skills** | `.agents/skills/token-ladder/SKILL.md`<br>`.agents/skills/motion-design/SKILL.md` | Deeper on-demand playbooks loaded via progressive disclosure only when needed |
 | **Workflows** | `.agents/workflows/verify-exercise.md` | Reusable `/verify-exercise` slash command for static audits + live browser, keyboard, Light/Dark, and reduced-motion checks |
-| **Graphic Standards Manual** | `07-design-md/DESIGN.md` | Machine-readable 1958 print tokens (YAML) + `corner-shape` geometry + anti-slop guardrails (Markdown) |
+| **Graphic Standards Manual** | `07-design-md/This_will_be_the_design_md_later.md` | Ready to promote to root `DESIGN.md` and validate via `npx @google/design.md lint DESIGN.md` |
 
 ---
 
 ## Shared Architecture (`shared/`)
 
 - **`shared/tokens.css`**: Explicit `@layer` ordering and the 3-tier token ladder (`--p-*` → `--s-*` → `--c-*`) tuned Light-first to **Sunlit Rag Poster Paper** (`#F3E9D2`), Pan Am Cerulean, TWA Vermilion Coral, Mid-Century Seafoam, Wing Brass Gold, Aviation Navy ink, and **Night Flight Dark**.
-- **`shared/base.css`**: `Jost` + `Yellowtail` + `Courier Prime` typography, subtle SVG rag-paper grain + warm Ben-Day halftones, `corner-shape` print craft, `interpolate-size: allow-keywords`, and `:focus-visible`.
-- **`shared/workshop-bar.js`**: `Yellowtail` script **Aero Dispatch** wordmark, beveled `Est. 1958` brass stamp, and chunky beveled **Poster Paper / Night Flight / Auto** theme rocker.
-- **`shared/art/`**: 8 bespoke 1958 vintage lithograph travel posters and silver jetliner art.
+- **`shared/base.css`**: `Jost` + `Yellowtail` + `Courier Prime` typography, subtle SVG rag-paper grain + warm Ben-Day halftones, `corner-shape` print craft, 3-beat pure-CSS cross-document View Transitions, `interpolate-size: allow-keywords`, and `:focus-visible`.
+- **`shared/workshop-bar.js`**: `Yellowtail` script **Aero Dispatch** wordmark, beveled `Est. 1958` brass stamp, and chunky beveled **Poster Paper / Night Flight / Auto Cabin** theme rocker.
+- **`shared/art/`**: 8 bespoke 1958 vintage lithograph travel posters and true-alpha silver jetliner art.
 
 ---
 

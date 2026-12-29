@@ -189,7 +189,9 @@
 
       @layer molecules.gate-details {
         .gate-details {
-          max-inline-size: 32ch;
+          position: absolute;
+          z-index: 99999;
+          inline-size: 28ch;
           padding-block: var(--s-space-normal);
           padding-inline: var(--s-space-normal);
           border: 2px solid var(--s-color-border-ink);
@@ -249,7 +251,7 @@
               <h2 id="route-heading" class="boarding-pass__route">Brussels → New York (Idlewild)</h2>
             </div>
 
-            <button type="button" class="gate-badge">
+            <button type="button" class="gate-badge" aria-expanded="false" aria-controls="gate-details">
               <span class="gate-badge__dot" aria-hidden="true"></span>
               Gate B4 · Boarding
             </button>
@@ -275,7 +277,7 @@
               </div>
             </dl>
 
-            <div id="gate-details" class="gate-details">
+            <div id="gate-details" class="gate-details" hidden>
               <p class="gate-details__title">Concourse B · Gate B4</p>
               <p>Boarding starts 30 minutes before departure; complimentary espresso in the Clipper Lounge.</p>
               <p class="gate-details__meta">Runway 25R · Clear skies over Shannon</p>
@@ -290,5 +292,41 @@
         </article>
       </div>
     </main>
+
+    <script>
+      const card = document.querySelector(".boarding-pass");
+      const badge = document.querySelector(".gate-badge");
+      const details = document.querySelector("#gate-details");
+
+      function positionDetails() {
+        const cardRect = card.getBoundingClientRect();
+        const badgeRect = badge.getBoundingClientRect();
+        details.style.top = `${badgeRect.bottom - cardRect.top + 8}px`;
+        details.style.left = `${badgeRect.left - cardRect.left + 48}px`;
+      }
+
+      badge.addEventListener("click", (event) => {
+        event.stopPropagation();
+        const isOpen = !details.hidden;
+        details.hidden = isOpen;
+        badge.setAttribute("aria-expanded", String(!isOpen));
+        if (!isOpen) positionDetails();
+      });
+
+      document.addEventListener("click", (event) => {
+        if (!details.hidden && !details.contains(event.target)) {
+          details.hidden = true;
+          badge.setAttribute("aria-expanded", "false");
+        }
+      });
+
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && !details.hidden) {
+          details.hidden = true;
+          badge.setAttribute("aria-expanded", "false");
+          badge.focus();
+        }
+      });
+    </script>
   </body>
 </html>

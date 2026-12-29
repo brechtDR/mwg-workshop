@@ -1,8 +1,6 @@
 ---
 description: Look up how the modern web platform solves a UI pattern via Modern Web Guidance before writing any HTML, CSS, or client-side JavaScript.
-# Workshop Lab 01a starts with `trigger: manual` so the first baseline runs unguided.
-# Right before Lab 01b, flip `trigger: manual` -> `trigger: always_on` (or run `npm run enable-mwg`).
-trigger: manual
+trigger: always_on
 ---
 
 # Platform-First Web Engineering

@@ -38,7 +38,7 @@
         }
 
         .board-header h1 {
-          margin-block: 0 var(--s-space-subtle);
+          margin-block: 0 var(--s-space-compact);
         }
 
         .board-header .page-lead {
@@ -47,9 +47,20 @@
           color: var(--s-color-text-secondary);
         }
 
+        .visually-hidden {
+          position: absolute;
+          inline-size: 1px;
+          block-size: 1px;
+          overflow: hidden;
+          clip-path: inset(50%);
+          white-space: nowrap;
+        }
+
+        /* Pure-CSS :has() Solari Density Rocker — ZERO JavaScript! */
         .density-toggle {
           display: inline-flex;
           gap: var(--s-space-compact);
+          margin: 0;
           padding: var(--s-space-compact);
           border: 2px solid var(--s-color-border-ink);
           border-radius: var(--s-radius-bevel);
@@ -58,13 +69,15 @@
           box-shadow: var(--s-shadow-sm);
         }
 
-        .density-toggle button {
+        .density-toggle__option {
+          position: relative;
+          display: inline-flex;
+          align-items: center;
           padding-block: var(--s-space-compact);
           padding-inline: var(--s-space-normal);
           border: 2px solid transparent;
           border-radius: var(--s-radius-bevel);
           corner-shape: bevel;
-          background-color: transparent;
           color: var(--s-color-text-secondary);
           font-family: var(--s-font-code);
           font-size: 0.875rem;
@@ -72,18 +85,32 @@
           cursor: pointer;
           transition:
             background-color var(--s-motion-duration-fast) var(--s-motion-ease-standard),
-            color var(--s-motion-duration-fast) var(--s-motion-ease-standard);
+            color var(--s-motion-duration-fast) var(--s-motion-ease-standard),
+            border-color var(--s-motion-duration-fast) var(--s-motion-ease-standard);
 
           &:hover {
             color: var(--s-color-text-primary);
             border-color: var(--s-color-border-ink);
           }
 
-          &[aria-pressed="true"] {
+          &:has(:checked) {
             border-color: var(--s-color-border-ink);
             background-color: var(--s-color-brand-highlight);
             color: var(--s-color-text-on-brass);
           }
+
+          &:has(:focus-visible) {
+            outline: 3px solid var(--s-color-brand-accent);
+            outline-offset: 2px;
+          }
+        }
+
+        .density-toggle__option input {
+          position: absolute;
+          inline-size: 1px;
+          block-size: 1px;
+          margin: 0;
+          opacity: 0;
         }
 
         .board-layout {
@@ -222,24 +249,34 @@
             <span class="grommet-tag lab-04-badge"><span class="grommet-tag__hole" aria-hidden="true"></span>04</span>
             <span class="lab-stamp lab-04-stamp">Solari Board</span>
           </div>
-          <h1 class="vt-lab-title lab-04-title">Terminal Dispatch Board</h1>
           <p class="script-kicker">Brussels National · Concourse B</p>
+          <h1 class="vt-lab-title lab-04-title">Terminal Dispatch Board</h1>
           <p class="page-lead">
             Mechanical split-flap departures across the Main Concourse and Gate Podium with Compact, Standard, and
             Lounge views.
           </p>
         </div>
 
-        <div class="density-toggle page-hero-aside" role="group" aria-label="Board display density">
-          <button type="button" data-density="compact">Compact</button>
-          <button type="button" data-density="normal" aria-pressed="true">Standard</button>
-          <button type="button" data-density="spacious">Lounge</button>
-        </div>
+        <fieldset class="density-toggle">
+          <legend class="visually-hidden">Cabin density</legend>
+          <label class="density-toggle__option">
+            <input type="radio" name="density" value="compact" />
+            <span>Compact</span>
+          </label>
+          <label class="density-toggle__option">
+            <input type="radio" name="density" value="standard" checked />
+            <span>Standard</span>
+          </label>
+          <label class="density-toggle__option">
+            <input type="radio" name="density" value="lounge" />
+            <span>Lounge</span>
+          </label>
+        </fieldset>
       </header>
 
       <div class="terminal-region page-content">
         <div class="board-layout">
-          <section class="board-column" aria-labelledby="concourse-heading">
+          <section class="board-column board-column--concourse" aria-labelledby="concourse-heading">
             <h2 id="concourse-heading" class="board-column__title">Main Concourse Departures</h2>
 
             <article class="dispatch-card">
@@ -283,7 +320,7 @@
             </article>
           </section>
 
-          <aside class="board-column" aria-labelledby="podium-heading">
+          <aside class="board-column board-column--podium" aria-labelledby="podium-heading">
             <h2 id="podium-heading" class="board-column__title">Gate Podium</h2>
 
             <article class="dispatch-card">
@@ -309,16 +346,5 @@
         </div>
       </div>
     </main>
-
-    <script>
-      const region = document.querySelector(".terminal-region");
-      const buttons = document.querySelectorAll(".density-toggle button");
-      buttons.forEach((button) => {
-        button.addEventListener("click", () => {
-          region.style.setProperty("--density", button.dataset.density);
-          buttons.forEach((b) => b.setAttribute("aria-pressed", String(b === button)));
-        });
-      });
-    </script>
   </body>
 </html>
